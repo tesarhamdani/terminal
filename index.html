@@ -677,10 +677,6 @@
                         <option value="ALL">Semua Periode</option>
                     </select>
 
-                    <button onclick="exportToCSV()" id="btn-export-csv" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-file-excel"></i> Export CSV
-                    </button>
-
                     <button onclick="downloadOfficialPDF()" id="btn-download-pdf" class="bg-rose-600 hover:bg-rose-700 active:scale-95 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2">
                         <i class="fa-solid fa-file-pdf"></i> Download PDF (A4)
                     </button>
@@ -913,7 +909,6 @@
             const resetNovBtn = document.getElementById('btn-reset-nov');
             const historySubtitle = document.getElementById('history-subtitle');
             const pdfBtn = document.getElementById('btn-download-pdf');
-            const csvBtn = document.getElementById('btn-export-csv');
 
             const formInputs = document.querySelectorAll('#production-form input:not(#inp-officer)');
             formInputs.forEach(inp => {
@@ -940,7 +935,6 @@
                     ? '<i class="fa-solid fa-lock"></i> PDF Terkunci (Demo)'
                     : '<i class="fa-solid fa-file-pdf"></i> Download PDF (A4)';
             }
-            if (csvBtn) csvBtn.classList.toggle('opacity-50', demo);
         }
 
         function switchAuthTab(tab) {
@@ -1584,6 +1578,7 @@
                 if (window.AndroidBridge && typeof window.AndroidBridge.saveBase64Pdf === 'function') {
                     const dataUri = await worker.output('datauristring');
                     window.AndroidBridge.saveBase64Pdf(dataUri, fileName);
+                    showToast(`Menyimpan ${fileName} ke folder Download...`, 'success');
                 } else {
                     await worker.save();
                     showToast(`Berhasil mengunduh ${fileName}!`, 'success');
@@ -1596,32 +1591,6 @@
                     btn.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Download PDF (A4)';
                 }
             }
-        }
-
-        function exportToCSV() {
-            if (guardDemoAction('mengekspor data CSV')) return;
-            const filterVal = document.getElementById('report-month-select').value;
-            const rows = getFilteredData(filterVal);
-            const fileName = `DATA_PRODUKSI_BEKASI_${filterVal}.csv`;
-            let csv = 'No,Tanggal,AKAP_Datang_Kend,AKAP_Datang_Pnp,AKAP_Berangkat_Kend,AKAP_Berangkat_Pnp,AKDP_Datang_Kend,AKDP_Datang_Pnp,AKDP_Berangkat_Kend,AKDP_Berangkat_Pnp,Total_Datang_Kend,Total_Datang_Pnp,Total_Berangkat_Kend,Total_Berangkat_Pnp\n';
-
-            rows.forEach((r, i) => {
-                const tArrV = r.akapArrV + r.akdpArrV, tArrP = r.akapArrP + r.akdpArrP;
-                const tDepV = r.akapDepV + r.akdpDepV, tDepP = r.akapDepP + r.akdpDepP;
-                csv += `${i+1},${formatDisplayDate(r.date)},${r.akapArrV},${r.akapArrP},${r.akapDepV},${r.akapDepP},${r.akdpArrV},${r.akdpArrP},${r.akdpDepV},${r.akdpDepP},${tArrV},${tArrP},${tDepV},${tDepP}\n`;
-            });
-
-            if (window.AndroidBridge && typeof window.AndroidBridge.saveTextFile === 'function') {
-                window.AndroidBridge.saveTextFile(csv, fileName, 'text/csv');
-                return;
-            }
-
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = fileName;
-            link.click();
-            showToast('File CSV berhasil diekspor!', 'success');
         }
 
         function updateConnectionIndicator() {
