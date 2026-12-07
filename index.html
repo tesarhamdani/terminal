@@ -79,6 +79,36 @@
       cursor: pointer;
     }
 
+    /* PDF Export Container Formatting (Anti-Cut Off for A4 & F4 Landscape) */
+    .pdf-export-mode {
+      width: 1120px !important;
+      max-width: none !important;
+      background: #ffffff !important;
+      padding: 16px 20px !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      border: none !important;
+    }
+    .pdf-export-mode .overflow-x-auto {
+      overflow: visible !important;
+    }
+    .pdf-export-mode table {
+      width: 100% !important;
+      table-layout: auto !important;
+      border-collapse: collapse !important;
+      font-size: 9.5px !important;
+    }
+    .pdf-export-mode th,
+    .pdf-export-mode td {
+      padding: 4px 5px !important;
+      border: 1px solid #cbd5e1 !important;
+      white-space: nowrap !important;
+    }
+    .pdf-export-mode tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 8px; }
@@ -97,7 +127,6 @@
     <div class="aurora-orb-2"></div>
 
     <div class="relative z-10 w-full max-w-md bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-amber-300/40 overflow-hidden">
-      <!-- Top Gold Accent Bar -->
       <div class="h-1.5 w-full bg-gradient-to-r from-blue-800 via-amber-400 to-blue-900"></div>
 
       <div class="p-6 sm:p-8">
@@ -309,7 +338,7 @@
               </svg>
               <span>Tambah Data</span>
             </button>
-            <button type="button" id="btnDownloadPdf" onclick="exportToPDF()"
+            <button type="button" id="btnDownloadPdf" onclick="openPdfOptionsModal()"
                     class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
@@ -361,6 +390,18 @@
 
       <!-- Data Table Section (Printable PDF Area) -->
       <div id="printableReportArea" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <!-- Dynamic Official Header (Visible during PDF Export) -->
+        <div id="pdfOfficialHeader" class="hidden border-b-2 border-slate-900 pb-3 mb-3">
+          <div class="flex items-center gap-3">
+            <img src="ic_launcher-playstore.png" alt="Logo Dishub" class="w-14 h-14 object-cover rounded-lg" onerror="this.style.display='none'" />
+            <div class="flex-1 text-center pr-12">
+              <p id="pdfLine1" class="text-xs font-extrabold uppercase tracking-wide text-slate-900"></p>
+              <p id="pdfLine2" class="text-xs font-extrabold uppercase tracking-wide text-slate-900 mt-0.5"></p>
+              <p id="pdfLine3" class="text-[11px] font-bold uppercase tracking-wide text-slate-700 mt-0.5"></p>
+            </div>
+          </div>
+        </div>
+
         <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 id="tableHeaderTitle" class="text-sm sm:text-base font-extrabold text-slate-900">Tabel Rekapitulasi Harian</h3>
@@ -386,9 +427,74 @@
     </main>
   </section>
 
+  <!-- ==================== MODAL PENGATURAN CETAK PDF (BULAN, TAHUN, A4/F4) ==================== -->
+  <div id="pdfOptionsModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden border border-slate-200">
+      <div class="bg-[#0A1E46] px-6 py-4 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2.5">
+          <img src="ic_launcher-playstore.png" alt="Logo" class="w-7 h-7 rounded-lg object-cover" onerror="this.style.display='none'" />
+          <h3 class="text-base font-extrabold">Pengaturan Cetak Laporan PDF</h3>
+        </div>
+        <button type="button" onclick="closePdfOptionsModal()" class="text-slate-300 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <form onsubmit="executeExportPDF(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Bulan Laporan</label>
+          <select id="pdfMonthSelect" class="w-full px-3.5 py-2.5 text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800">
+            <option value="0">JANUARI</option>
+            <option value="1">FEBRUARI</option>
+            <option value="2">MARET</option>
+            <option value="3">APRIL</option>
+            <option value="4">MEI</option>
+            <option value="5">JUNI</option>
+            <option value="6">JULI</option>
+            <option value="7">AGUSTUS</option>
+            <option value="8">SEPTEMBER</option>
+            <option value="9">OKTOBER</option>
+            <option value="10" selected>NOVEMBER</option>
+            <option value="11">DESEMBER</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Tahun</label>
+            <input type="number" id="pdfYearInput" min="2020" max="2099" value="2026" required
+                   class="w-full px-3.5 py-2.5 text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Ukuran Kertas</label>
+            <select id="pdfPaperSize" class="w-full px-3.5 py-2.5 text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800">
+              <option value="a4" selected>A4 (Landscape)</option>
+              <option value="f4">F4 / Folio (Landscape)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-[11px] text-blue-950 leading-relaxed">
+          <p class="font-bold mb-0.5">Pratinjau Judul PDF:</p>
+          <p id="pdfTitlePreview" class="font-semibold"></p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-200">
+          <button type="button" onclick="closePdfOptionsModal()"
+                  class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100">
+            Batal
+          </button>
+          <button type="submit" id="btnConfirmPdf"
+                  class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow">
+            Cetak & Unduh PDF
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== MODAL TAMBAH / EDIT DATA (DENGAN IKON KALENDER) ==================== -->
   <div id="dataModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden border border-slate-200 animate-fadeIn">
+    <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden border border-slate-200">
       <div class="bg-[#0A1E46] px-6 py-4 flex items-center justify-between text-white">
         <div class="flex items-center gap-2.5">
           <img src="ic_launcher-playstore.png" alt="Logo" class="w-7 h-7 rounded-lg object-cover" onerror="this.style.display='none'" />
@@ -753,19 +859,16 @@
         soetta: {
           title: 'DAMRI Basoetta (Terminal Kayuringin)',
           sub: 'Rekapitulasi Keberangkatan & Kedatangan Bus AKAP DAMRI Bandara Soekarno-Hatta',
-          barColor: '#0A1E46',
           dotClass: 'bg-[#0A1E46]'
         },
         lampung: {
           title: 'DAMRI Lampung (Terminal Kayuringin)',
           sub: 'Rekapitulasi Keberangkatan & Kedatangan Bus AKAP DAMRI Lintas Sumatera',
-          barColor: '#059669',
           dotClass: 'bg-emerald-600'
         },
         induk: {
           title: 'Terminal Induk Kota Bekasi (AKAP & AKDP)',
           sub: 'Laporan Data Produksi Kendaraan & Penumpang Angkutan AKAP dan AKDP',
-          barColor: '#EA580C',
           dotClass: 'bg-orange-600'
         }
       }[tabKey];
@@ -774,7 +877,6 @@
       document.getElementById('reportSubTitle').textContent = meta.sub;
       document.getElementById('legendArrDot').className = `w-3 h-3 rounded-sm ${meta.dotClass}`;
 
-      // Style 3 Contrasting Buttons
       const styles = {
         soetta: {
           active: 'bg-[#0A1E46] text-white ring-2 ring-amber-400',
@@ -926,7 +1028,7 @@
 
         foot.innerHTML = `
           <tr>
-            <td colspan="2" class="px-3 py-3 text-right">TOTAL KESELURUHAN</td>
+            <td colspan="2" class="px-3 py-3 text-right">JUMLAH</td>
             ${sums.map(s => `<td class="px-3 py-3 text-right">${s.toLocaleString('id-ID')}</td>`).join('')}
             <td data-html2canvas-ignore="true"></td>
           </tr>
@@ -994,12 +1096,12 @@
     // ==================== DATE PARSING & FORMATTING FOR CALENDAR PICKER ====================
     const BULAN_LONG = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
     const BULAN_SHORT = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    const BULAN_UPPER = ['JANUARI','FEBRUARI','MARET','APRIL','MEI','JUNI','JULI','AGUSTUS','SEPTEMBER','OKTOBER','NOVEMBER','DESEMBER'];
 
     function parseIndonesianDateToISO(str) {
-      if (!str) return '2026-12-01';
+      if (!str) return '2026-11-01';
       if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
 
-      // Format: "01 November 2026"
       const partsSpace = str.trim().split(' ');
       if (partsSpace.length === 3) {
         const dd = partsSpace[0].padStart(2, '0');
@@ -1008,7 +1110,6 @@
         if (mIdx >= 0) return `${yyyy}-${String(mIdx + 1).padStart(2, '0')}-${dd}`;
       }
 
-      // Format: "01-Nov-26"
       const partsDash = str.trim().split('-');
       if (partsDash.length === 3) {
         const dd = partsDash[0].padStart(2, '0');
@@ -1017,7 +1118,7 @@
         if (mIdx >= 0) return `${yyyy}-${String(mIdx + 1).padStart(2, '0')}-${dd}`;
       }
 
-      return '2026-12-01';
+      return '2026-11-01';
     }
 
     function formatISOToTabDate(isoStr, tabKey) {
@@ -1074,7 +1175,7 @@
         }
       } else {
         document.getElementById('modalTitle').textContent = 'Tambah Data Produksi Harian';
-        document.getElementById('fieldTanggal').value = '2026-12-01';
+        document.getElementById('fieldTanggal').value = '2026-11-01';
         ['fieldArrBus','fieldArrPnp','fieldDepBus','fieldDepPnp',
          'indukAkapArrBus','indukAkapArrPnp','indukAkapDepBus','indukAkapDepPnp',
          'indukAkdpArrBus','indukAkdpArrPnp','indukAkdpDepBus','indukAkdpDepPnp'].forEach(id => {
@@ -1162,26 +1263,109 @@
       });
     }
 
-    // ==================== EXPORT PDF ====================
-    function exportToPDF() {
+    // ==================== EXPORT PDF WITH MONTH, YEAR, AND A4/F4 ====================
+    function getDaysInMonth(monthIdx, year) {
+      return new Date(year, monthIdx + 1, 0).getDate();
+    }
+
+    function buildOfficialPdfLines(tabKey, monthIdx, year) {
+      const bulanUpper = BULAN_UPPER[monthIdx] || 'NOVEMBER';
+      const lastDay = getDaysInMonth(monthIdx, year);
+
+      if (tabKey === 'soetta') {
+        return {
+          line1: 'REKAPITULASI KEBERANGKATAN / KEDATANGAN BUS AKAP DAMRI BASOETTA',
+          line2: `BULAN ${bulanUpper} ${year}`,
+          line3: 'TERMINAL KAYURINGIN',
+          fileName: `DAMRI_SOETTA_${bulanUpper}_${year}.pdf`
+        };
+      }
+      if (tabKey === 'lampung') {
+        return {
+          line1: 'REKAPITULASI KEBERANGKATAN / KEDATANGAN BUS AKAP DAMRI LAMPUNG',
+          line2: `BULAN ${bulanUpper} ${year}`,
+          line3: 'TERMINAL KAYURINGIN',
+          fileName: `DAMRI_LAMPUNG_${bulanUpper}_${year}.pdf`
+        };
+      }
+      return {
+        line1: 'TERMINAL INDUK KOTA BEKASI',
+        line2: 'LAPORAN DATA PRODUKSI AKAP & AKDP',
+        line3: `TANGGAL 1 ${bulanUpper} ${year} S/D ${lastDay} ${bulanUpper} ${year}`,
+        fileName: `LAP_BULANAN_${bulanUpper}_${year}.pdf`
+      };
+    }
+
+    function updatePdfTitlePreview() {
+      const mIdx = parseInt(document.getElementById('pdfMonthSelect').value, 10);
+      const year = parseInt(document.getElementById('pdfYearInput').value, 10) || 2026;
+      const info = buildOfficialPdfLines(currentTab, mIdx, year);
+      document.getElementById('pdfTitlePreview').innerHTML = `${info.line1}<br>${info.line2}<br>${info.line3}`;
+    }
+
+    function openPdfOptionsModal() {
       if (currentUser?.role === 'demo') {
         showToast('Mode Demo: Fitur Download PDF dikunci.', 'warning');
         return;
       }
-      showToast('Menyiapkan dokumen PDF...', 'info');
-      const element = document.getElementById('printableReportArea');
-      const filenameMap = {
-        soetta: 'Laporan_DAMRI_Basoetta_Bekasi.pdf',
-        lampung: 'Laporan_DAMRI_Lampung_Bekasi.pdf',
-        induk: 'Laporan_Terminal_Induk_Bekasi.pdf'
-      };
-      html2pdf().set({
-        margin: 8,
-        filename: filenameMap[currentTab],
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
-      }).from(element).save();
+      document.getElementById('pdfMonthSelect').onchange = updatePdfTitlePreview;
+      document.getElementById('pdfYearInput').oninput = updatePdfTitlePreview;
+      updatePdfTitlePreview();
+      document.getElementById('pdfOptionsModal').classList.remove('hidden');
+    }
+
+    function closePdfOptionsModal() {
+      document.getElementById('pdfOptionsModal').classList.add('hidden');
+    }
+
+    async function executeExportPDF(e) {
+      e.preventDefault();
+      if (currentUser?.role === 'demo') return;
+
+      const mIdx = parseInt(document.getElementById('pdfMonthSelect').value, 10);
+      const year = parseInt(document.getElementById('pdfYearInput').value, 10) || 2026;
+      const paperSize = document.getElementById('pdfPaperSize').value; // 'a4' or 'f4'
+      const info = buildOfficialPdfLines(currentTab, mIdx, year);
+
+      closePdfOptionsModal();
+      showToast(`Mencetak PDF (${paperSize.toUpperCase()} Landscape)...`, 'info');
+
+      const area = document.getElementById('printableReportArea');
+      const headerBox = document.getElementById('pdfOfficialHeader');
+      document.getElementById('pdfLine1').textContent = info.line1;
+      document.getElementById('pdfLine2').textContent = info.line2;
+      document.getElementById('pdfLine3').textContent = info.line3;
+
+      headerBox.classList.remove('hidden');
+      area.classList.add('pdf-export-mode');
+
+      // F4 / Folio size in mm: 215mm x 330mm (Landscape: [330, 215])
+      const jsPdfFormat = paperSize === 'f4' ? [330, 215] : 'a4';
+
+      try {
+        await html2pdf().set({
+          margin: [6, 6, 6, 6],
+          filename: info.fileName,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            scrollX: 0,
+            scrollY: 0,
+            windowWidth: 1160
+          },
+          jsPDF: {
+            unit: 'mm',
+            format: jsPdfFormat,
+            orientation: 'landscape'
+          },
+          pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+        }).from(area).save();
+        showToast('PDF berhasil diunduh tanpa terpotong!', 'success');
+      } finally {
+        area.classList.remove('pdf-export-mode');
+        headerBox.classList.add('hidden');
+      }
     }
   </script>
 </body>
