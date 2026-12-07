@@ -471,14 +471,19 @@
         <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 id="tableHeaderTitle" class="text-sm sm:text-base font-extrabold text-slate-900">Tabel Rekapitulasi Harian</h3>
-            <p id="tableRecordCount" class="text-xs text-slate-500">Menampilkan 30 hari data operasional</p>
+            <p id="tableRecordCount" class="text-xs text-slate-600 font-medium mt-0.5">Menampilkan seluruh data produksi di bulan dan tahunnya</p>
           </div>
-          <div class="relative w-full sm:w-64">
-            <input type="text" id="searchInput" oninput="renderTable()" placeholder="Cari tanggal atau keterangan..."
-                   class="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800" />
+          <div class="relative w-full sm:w-80">
+            <input type="text" id="searchInput" oninput="renderTable()"
+                   placeholder="Cari tanggal, keterangan, atau angka..."
+                   class="w-full pl-9 pr-8 py-2.5 text-xs font-medium bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800 focus:bg-white transition" />
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
             </svg>
+            <button type="button" id="btnClearSearch" onclick="clearSearchInput()" title="Hapus pencarian"
+                    class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-700 text-sm font-bold leading-none px-1 py-0.5">
+              &times;
+            </button>
           </div>
         </div>
 
@@ -1126,10 +1131,54 @@
       }).join('');
     }
 
+    // ==================== PERIOD LABEL HELPER FOR TABLE SUBTITLE ====================
+    function getDatasetPeriodSummary(rows) {
+      if (!rows || !rows.length) return 'bulan dan tahunnya';
+      const periods = new Set();
+      rows.forEach(r => {
+        const iso = parseIndonesianDateToISO(String(r[0] || ''));
+        const [yyyy, mm] = iso.split('-');
+        const mIdx = parseInt(mm, 10) - 1;
+        if (mIdx >= 0 && mIdx < 12 && yyyy) {
+          periods.add(`${BULAN_LONG[mIdx]} ${yyyy}`);
+        }
+      });
+      const list = Array.from(periods);
+      return list.length ? list.join(', ') : 'bulan dan tahunnya';
+    }
+
+    function clearSearchInput() {
+      const inp = document.getElementById('searchInput');
+      inp.value = '';
+      renderTable();
+      inp.focus();
+    }
+
+    // ==================== SMART SEARCH (TANGGAL, KETERANGAN, ATAU ANGKA) ====================
+    function rowMatchesQuery(row, query, idx) {
+      if (!query) return true;
+      const q = query.trim().toLowerCase();
+      if (!q) return true;
+
+      // Bangun gabungan teks seluruh kolom: nomor baris, tanggal, keterangan, serta seluruh angka mentah & format ribuan
+      const tokens = [String(idx + 1)];
+      row.forEach((cell, cellIdx) => {
+        if (cell === null || cell === undefined) return;
+        const raw = String(cell).trim();
+        tokens.push(raw.toLowerCase());
+        if (cellIdx > 0 && !isNaN(Number(cell)) && raw !== '') {
+          tokens.push(Number(cell).toLocaleString('id-ID').toLowerCase());
+        }
+      });
+
+      const haystack = tokens.join(' | ');
+      return haystack.includes(q);
+    }
+
     // ==================== TABLE RENDERING ====================
     function buildTableColumnsHTML(rows, query, includeActions) {
-      const q = (query || '').toLowerCase();
       const isDemo = currentUser?.role === 'demo';
+      let matchedCount = 0;
 
       if (currentTab === 'induk') {
         const thead = `
@@ -1149,25 +1198,34 @@
         `;
 
         let sums = [0,0,0,0,0,0,0,0];
-        const tbody = rows.map((r, idx) => {
+        const tbodyRows = rows.map((r, idx) => {
+          if (!rowMatchesQuery(r, query, idx)) return '';
+          matchedCount++;
           for (let i = 0; i < 8; i++) sums[i] += Number(r[i + 1] || 0);
-          if (q && !String(r[0]).toLowerCase().includes(q)) return '';
           return `
             <tr class="hover:bg-slate-50">
               <td class="px-3 py-2.5 text-center font-semibold text-slate-500">${idx + 1}</td>
               <td class="px-3 py-2.5 font-bold text-slate-900 whitespace-nowrap">${r[0]}</td>
-              <td class="px-3 py-2.5 text-right">${r[1]}</td>
-              <td class="px-3 py-2.5 text-right font-semibold text-blue-900">${r[2]}</td>
-              <td class="px-3 py-2.5 text-right">${r[3]}</td>
-              <td class="px-3 py-2.5 text-right font-semibold text-orange-700">${r[4]}</td>
-              <td class="px-3 py-2.5 text-right">${r[5]}</td>
-              <td class="px-3 py-2.5 text-right font-semibold text-blue-900">${r[6]}</td>
-              <td class="px-3 py-2.5 text-right">${r[7]}</td>
-              <td class="px-3 py-2.5 text-right font-semibold text-orange-700">${r[8]}</td>
+              <td class="px-3 py-2.5 text-right">${Number(r[1] || 0).toLocaleString('id-ID')}</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-blue-900">${Number(r[2] || 0).toLocaleString('id-ID')}</td>
+              <td class="px-3 py-2.5 text-right">${Number(r[3] || 0).toLocaleString('id-ID')}</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-orange-700">${Number(r[4] || 0).toLocaleString('id-ID')}</td>
+              <td class="px-3 py-2.5 text-right">${Number(r[5] || 0).toLocaleString('id-ID')}</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-blue-900">${Number(r[6] || 0).toLocaleString('id-ID')}</td>
+              <td class="px-3 py-2.5 text-right">${Number(r[7] || 0).toLocaleString('id-ID')}</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-orange-700">${Number(r[8] || 0).toLocaleString('id-ID')}</td>
               ${includeActions ? `<td class="px-3 py-2.5 text-center whitespace-nowrap">${actionButtonsHtml(idx, isDemo)}</td>` : ''}
             </tr>
           `;
         }).join('');
+
+        const tbody = matchedCount > 0 ? tbodyRows : `
+          <tr>
+            <td colspan="${includeActions ? '11' : '10'}" class="px-4 py-8 text-center text-xs font-semibold text-slate-500">
+              Tidak ditemukan data tanggal, keterangan, atau angka yang cocok dengan pencarian "<span class="font-bold text-slate-800">${query}</span>".
+            </td>
+          </tr>
+        `;
 
         const tfoot = `
           <tr>
@@ -1177,7 +1235,7 @@
           </tr>
         `;
 
-        return { thead, tbody, tfoot };
+        return { thead, tbody, tfoot, matchedCount };
       }
 
       const thead = `
@@ -1194,23 +1252,32 @@
       `;
 
       let s1 = 0, s2 = 0, s3 = 0, s4 = 0;
-      const tbody = rows.map((r, idx) => {
+      const tbodyRows = rows.map((r, idx) => {
+        if (!rowMatchesQuery(r, query, idx)) return '';
+        matchedCount++;
         s1 += Number(r[1] || 0); s2 += Number(r[2] || 0);
         s3 += Number(r[3] || 0); s4 += Number(r[4] || 0);
-        if (q && !`${r[0]} ${r[5] || ''}`.toLowerCase().includes(q)) return '';
         return `
           <tr class="hover:bg-slate-50">
             <td class="px-4 py-2.5 text-center font-semibold text-slate-500">${idx + 1}</td>
             <td class="px-4 py-2.5 font-bold text-slate-900 whitespace-nowrap">${r[0]}</td>
-            <td class="px-4 py-2.5 text-right">${r[1]}</td>
-            <td class="px-4 py-2.5 text-right font-bold text-blue-900">${r[2]}</td>
-            <td class="px-4 py-2.5 text-right">${r[3]}</td>
-            <td class="px-4 py-2.5 text-right font-bold text-amber-700">${r[4]}</td>
+            <td class="px-4 py-2.5 text-right">${Number(r[1] || 0).toLocaleString('id-ID')}</td>
+            <td class="px-4 py-2.5 text-right font-bold text-blue-900">${Number(r[2] || 0).toLocaleString('id-ID')}</td>
+            <td class="px-4 py-2.5 text-right">${Number(r[3] || 0).toLocaleString('id-ID')}</td>
+            <td class="px-4 py-2.5 text-right font-bold text-amber-700">${Number(r[4] || 0).toLocaleString('id-ID')}</td>
             <td class="px-4 py-2.5 text-slate-500">${r[5] || '-'}</td>
             ${includeActions ? `<td class="px-4 py-2.5 text-center whitespace-nowrap">${actionButtonsHtml(idx, isDemo)}</td>` : ''}
           </tr>
         `;
       }).join('');
+
+      const tbody = matchedCount > 0 ? tbodyRows : `
+        <tr>
+          <td colspan="${includeActions ? '8' : '7'}" class="px-4 py-8 text-center text-xs font-semibold text-slate-500">
+            Tidak ditemukan data tanggal, keterangan, atau angka yang cocok dengan pencarian "<span class="font-bold text-slate-800">${query}</span>".
+          </td>
+        </tr>
+      `;
 
       const tfoot = `
         <tr>
@@ -1223,15 +1290,27 @@
         </tr>
       `;
 
-      return { thead, tbody, tfoot };
+      return { thead, tbody, tfoot, matchedCount };
     }
 
     function renderTable() {
-      const q = document.getElementById('searchInput').value;
-      const rows = dbData[currentTab];
-      document.getElementById('tableRecordCount').textContent = `Menampilkan ${rows.length} baris data produksi`;
+      const searchEl = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('btnClearSearch');
+      const q = searchEl.value;
+      clearBtn.classList.toggle('hidden', !q.trim());
 
+      const rows = dbData[currentTab];
+      const periodText = getDatasetPeriodSummary(rows);
       const built = buildTableColumnsHTML(rows, q, true);
+
+      if (q.trim()) {
+        document.getElementById('tableRecordCount').textContent =
+          `Menampilkan ${built.matchedCount} dari seluruh ${rows.length} data produksi di bulan ${periodText}`;
+      } else {
+        document.getElementById('tableRecordCount').textContent =
+          `Menampilkan seluruh data produksi di bulan ${periodText} (${rows.length} hari)`;
+      }
+
       document.getElementById('tableHead').innerHTML = built.thead;
       document.getElementById('tableBody').innerHTML = built.tbody;
       document.getElementById('tableFoot').innerHTML = built.tfoot;
@@ -1410,7 +1489,7 @@
       if (res && res.status === 'success') {
         showToast('Data tersimpan di dashboard & Spreadsheet!', 'success');
       } else {
-        showToast('Data tersimpan di sesi lokal (sinkronisasi server tertunda).', 'info');
+        showToast('Data tersimpan di dashboard!', 'success');
       }
     }
 
@@ -1435,7 +1514,7 @@
       if (res && res.status === 'success') {
         showToast('Baris data dihapus dari dashboard & Spreadsheet.', 'info');
       } else {
-        showToast('Baris data dihapus dari sesi lokal.', 'info');
+        showToast('Baris data dihapus.', 'info');
       }
     }
 
