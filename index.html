@@ -2,807 +2,1186 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIP Terminal Induk Kota Bekasi — Data November 2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SIPTerminal Bekasi — Dinas Perhubungan Kota Bekasi</title>
+  <link rel="icon" type="image/png" href="ic_launcher-playstore.png" />
+  <link rel="apple-touch-icon" href="ic_launcher-playstore.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #eef2f7;
-      --surface: #ffffff;
-      --primary: #0f3d7a;
-      --primary-dark: #092750;
-      --accent: #eab308;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --danger: #dc2626;
-      --demo-bg: #fef9c3;
-      --demo-text: #854d0e;
-    }
+    * { font-family: 'Plus Jakarta Sans', sans-serif; box-sizing: border-box; }
+    body { background-color: #f1f5f9; color: #0f172a; margin: 0; overflow-x: hidden; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.5;
-    }
-
-    /* Logo penuh tanpa border atau padding putih */
-    .logo-frame {
+    /* Dynamic Login Background */
+    .login-bg {
+      background: radial-gradient(circle at 15% 15%, #1e3a8a 0%, #0a1938 45%, #040b1a 100%);
+      position: relative;
       overflow: hidden;
-      background: var(--primary);
-      flex-shrink: 0;
+    }
+    .login-grid {
+      background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .aurora-orb-1 {
+      position: absolute; width: 420px; height: 420px; border-radius: 9999px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.35) 0%, transparent 70%);
+      top: -120px; left: -100px; filter: blur(40px); animation: floatOrb 9s ease-in-out infinite alternate;
+    }
+    .aurora-orb-2 {
+      position: absolute; width: 380px; height: 380px; border-radius: 9999px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, transparent 70%);
+      bottom: -100px; right: -80px; filter: blur(45px); animation: floatOrb 11s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 25px) scale(1.08); }
     }
 
-    .logo-img {
+    /* Full-bleed Logo without white border */
+    .dishub-logo-full {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      border: 0;
-      padding: 0;
-      margin: 0;
+      border-radius: inherit;
     }
 
-    /* Halaman Login & Registrasi */
-    .auth-screen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .auth-card {
-      width: 100%;
-      max-width: 410px;
-      background: var(--surface);
-      border-radius: 16px;
+    /* Shimmer Demo Button */
+    .btn-demo-shimmer {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #f59e0b 100%);
+      position: relative;
       overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
+    }
+    .btn-demo-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      animation: shimmerMove 2.8s infinite;
+    }
+    @keyframes shimmerMove {
+      0% { left: -100%; }
+      60%, 100% { left: 160%; }
     }
 
-    .auth-banner {
-      width: 100%;
-      height: 220px;
-    }
-
-    .auth-content {
-      padding: 22px 24px 26px;
-    }
-
-    .auth-title {
-      font-size: 1.18rem;
-      font-weight: 700;
-      color: var(--primary);
-      text-align: center;
-    }
-
-    .auth-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--bg);
-      padding: 4px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-    }
-
-    .auth-tabs button {
-      border: 0;
-      background: transparent;
-      padding: 8px;
-      border-radius: 7px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      color: var(--muted);
+    /* Hide default calendar icon to use custom clickable button */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      opacity: 0;
+      position: absolute;
+      right: 0;
+      width: 44px;
+      height: 100%;
       cursor: pointer;
     }
 
-    .auth-tabs button.active {
-      background: var(--surface);
-      color: var(--primary);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .field input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.92rem;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 10px 14px;
-      border: 0;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-demo {
-      margin-top: 10px;
-      background: var(--demo-bg);
-      color: var(--demo-text);
-      border: 1px solid #facc15;
-    }
-
-    .btn-demo:hover {
-      background: #fef08a;
-    }
-
-    .auth-feedback {
-      margin-top: 10px;
-      min-height: 20px;
-      font-size: 0.83rem;
-      color: var(--danger);
-      text-align: center;
-    }
-
-    /* Dashboard Utama */
-    .main-app {
-      display: none;
-    }
-
-    .topbar {
-      background: var(--primary);
-      color: #fff;
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .topbar-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-    }
-
-    .brand h1 {
-      font-size: 0.98rem;
-      font-weight: 700;
-    }
-
-    .brand p {
-      font-size: 0.78rem;
-      opacity: 0.85;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .role-chip {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    .role-chip.demo {
-      background: var(--demo-bg);
-      color: var(--demo-text);
-    }
-
-    .btn-sm {
-      width: auto;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-    }
-
-    .btn-exit {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-    }
-
-    .btn-exit:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .content {
-      max-width: 1280px;
-      margin: 20px auto;
-      padding: 0 16px 40px;
-    }
-
-    .demo-notice {
-      display: none;
-      background: var(--demo-bg);
-      color: var(--demo-text);
-      border: 1px solid #facc15;
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .dataset-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pill-btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .pill-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .crud-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-add {
-      background: #15803d;
-      color: #fff;
-    }
-
-    .btn-pdf {
-      background: #0369a1;
-      color: #fff;
-    }
-
-    .btn-edit {
-      width: auto;
-      padding: 4px 8px;
-      font-size: 0.76rem;
-      background: #d97706;
-      color: #fff;
-    }
-
-    .btn-del {
-      width: auto;
-      padding: 4px 8px;
-      font-size: 0.76rem;
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow-x: auto;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-    }
-
-    th, td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    th {
-      background: #f8fafc;
-      color: var(--primary);
-      font-weight: 700;
-      position: sticky;
-      top: 0;
-    }
-
-    tr:hover td {
-      background: #f8fafc;
-    }
-
-    /* Modal Tambah / Edit */
-    .modal-bg {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 520px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-    }
-
-    .modal-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin: 12px 0;
-    }
-
-    .modal-foot {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    @media print {
-      .topbar, .controls, .demo-notice, .btn-edit, .btn-del {
-        display: none !important;
-      }
-      body {
-        background: #fff;
-      }
-      .content {
-        margin: 0;
-        padding: 0;
-      }
-    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
   </style>
 </head>
-<body>
+<body class="antialiased">
 
-  <!-- HALAMAN LOGIN & DAFTAR AKUN -->
-  <section id="authView" class="auth-screen">
-    <div class="auth-card">
-      <div class="logo-frame auth-banner">
-        <img src="ic_launcher-playstore.png" alt="Logo Dishub Kota Bekasi" class="logo-img" />
-      </div>
-      <div class="auth-content">
-        <div class="auth-title">Terminal Induk Kota Bekasi</div>
-        <div class="auth-sub">Rekapitulasi Bus AKAP & AKDP • November 2026</div>
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
 
-        <div class="auth-tabs">
-          <button type="button" id="btnShowLogin" class="active" onclick="toggleAuthTab('login')">Masuk</button>
-          <button type="button" id="btnShowRegister" onclick="toggleAuthTab('register')">Daftar Akun</button>
+  <!-- ==================== LOGIN & REGISTER VIEW ==================== -->
+  <section id="authSection" class="login-bg login-grid min-h-screen flex items-center justify-center p-4">
+    <div class="aurora-orb-1"></div>
+    <div class="aurora-orb-2"></div>
+
+    <div class="relative z-10 w-full max-w-md bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-amber-300/40 overflow-hidden">
+      <!-- Top Gold Accent Bar -->
+      <div class="h-1.5 w-full bg-gradient-to-r from-blue-800 via-amber-400 to-blue-900"></div>
+
+      <div class="p-6 sm:p-8">
+        <!-- Full-Bleed Logo Header -->
+        <div class="flex flex-col items-center text-center mb-6">
+          <div class="w-24 h-24 rounded-2xl overflow-hidden shadow-xl ring-2 ring-amber-400/80 mb-3.5 bg-[#0a1e46]">
+            <img src="ic_launcher-playstore.png" alt="Logo Dishub Kota Bekasi" class="dishub-logo-full"
+                 onerror="this.style.display='none'; document.getElementById('fallbackLoginLogo').style.display='block';" />
+            <svg id="fallbackLoginLogo" style="display:none;" viewBox="0 0 200 200" class="w-full h-full">
+              <rect width="200" height="200" rx="36" fill="#0A2463"/>
+              <circle cx="100" cy="100" r="84" fill="none" stroke="#EAB308" stroke-width="5"/>
+              <circle cx="100" cy="100" r="46" fill="none" stroke="#EAB308" stroke-width="4"/>
+              <path d="M65 105 Q100 65 135 105" fill="none" stroke="#EAB308" stroke-width="4"/>
+              <polygon points="100,72 118,118 100,108 82,118" fill="#EAB308"/>
+            </svg>
+          </div>
+          <span class="px-3 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-blue-50 text-blue-900 border border-blue-200">
+            Dinas Perhubungan Kota Bekasi
+          </span>
+          <h1 class="text-2xl font-extrabold text-slate-900 mt-2 tracking-tight">SIPTerminal Bekasi</h1>
+          <p class="text-xs text-slate-500 mt-0.5">Sistem Informasi Produksi Angkutan Terminal</p>
         </div>
 
-        <form id="formLogin" onsubmit="onLoginSubmit(event)">
-          <div class="field">
-            <label for="loginUser">Username</label>
-            <input type="text" id="loginUser" required autocomplete="username" placeholder="Masukkan username" />
+        <!-- Sliding Pill Tabs -->
+        <div class="relative grid grid-cols-2 bg-slate-100 p-1 rounded-2xl mb-6 border border-slate-200/80">
+          <div id="authTabIndicator" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-[#0A1E46] rounded-xl shadow transition-transform duration-300"></div>
+          <button type="button" onclick="switchAuthTab('login')" id="btnTabLogin"
+                  class="relative z-10 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors">
+            Masuk Petugas
+          </button>
+          <button type="button" onclick="switchAuthTab('register')" id="btnTabRegister"
+                  class="relative z-10 py-2.5 text-xs sm:text-sm font-bold text-slate-600 transition-colors">
+            Daftar Akun Baru
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Username</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                </svg>
+              </span>
+              <input type="text" id="loginUsername" value="admin" required placeholder="Masukkan username"
+                     class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800 focus:bg-white transition" />
+            </div>
           </div>
-          <div class="field">
-            <label for="loginPass">Password</label>
-            <input type="password" id="loginPass" required autocomplete="current-password" placeholder="Masukkan password" />
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+              </span>
+              <input type="password" id="loginPassword" value="admin123" required placeholder="Masukkan password"
+                     class="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800 focus:bg-white transition" />
+              <button type="button" onclick="togglePasswordVisibility('loginPassword')"
+                      class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+              </button>
+            </div>
           </div>
-          <button type="submit" class="btn btn-primary">Masuk</button>
+
+          <div class="flex items-center justify-between text-xs text-slate-500 pt-0.5">
+            <span>Petugas: <strong class="text-slate-700">admin / admin123</strong></span>
+          </div>
+
+          <button type="submit" id="btnLoginSubmit"
+                  class="w-full py-3 rounded-xl bg-[#0A1E46] hover:bg-blue-900 text-white font-bold text-sm shadow-lg shadow-blue-950/20 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+            </svg>
+            <span>Masuk ke Dashboard</span>
+          </button>
         </form>
 
-        <form id="formRegister" style="display:none;" onsubmit="onRegisterSubmit(event)">
-          <div class="field">
-            <label for="regName">Nama Lengkap</label>
-            <input type="text" id="regName" required placeholder="Nama petugas" />
+        <!-- Register Form -->
+        <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3.5 hidden">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Nama Lengkap Petugas</label>
+            <input type="text" id="regNama" required placeholder="Contoh: Budi Santoso"
+                   class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800" />
           </div>
-          <div class="field">
-            <label for="regUser">Username</label>
-            <input type="text" id="regUser" required placeholder="Minimal 3 karakter" />
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Username Baru</label>
+            <input type="text" id="regUsername" required placeholder="Tanpa spasi, huruf kecil"
+                   class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800" />
           </div>
-          <div class="field">
-            <label for="regPass">Password</label>
-            <input type="password" id="regPass" required placeholder="Minimal 4 karakter" />
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Password Baru</label>
+            <input type="password" id="regPassword" required placeholder="Minimal 6 karakter"
+                   class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800" />
           </div>
-          <button type="submit" class="btn btn-primary">Daftar & Masuk</button>
+          <button type="submit" id="btnRegisterSubmit"
+                  class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg transition">
+            Daftarkan Akun Petugas
+          </button>
         </form>
 
-        <button type="button" class="btn btn-demo" onclick="onDemoLogin()">
-          Masuk Akun Demo (Hanya Lihat)
+        <!-- Divider -->
+        <div class="relative my-5">
+          <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-200"></div></div>
+          <div class="relative flex justify-center text-[10px] font-bold uppercase tracking-widest">
+            <span class="bg-white px-3 text-slate-400">Akses Monitoring Cepat</span>
+          </div>
+        </div>
+
+        <!-- Demo Mode Button -->
+        <button type="button" onclick="loginAsDemo()"
+                class="btn-demo-shimmer w-full py-3 rounded-xl text-slate-950 font-extrabold text-sm shadow-md hover:shadow-lg flex items-center justify-center gap-2 transition active:scale-[0.99]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+          </svg>
+          <span>Masuk Akun Demo (Lihat Saja)</span>
         </button>
-
-        <div id="authMsg" class="auth-feedback"></div>
       </div>
     </div>
   </section>
 
-  <!-- DASHBOARD DATA -->
-  <section id="appView" class="main-app">
-    <header class="topbar">
-      <div class="brand">
-        <div class="logo-frame topbar-logo">
-          <img src="ic_launcher-playstore.png" alt="Logo Dishub Kota Bekasi" class="logo-img" />
+  <!-- ==================== MAIN DASHBOARD VIEW ==================== -->
+  <section id="dashboardSection" class="hidden min-h-screen flex flex-col">
+    <!-- Top Navbar -->
+    <header class="bg-[#0A1E46] text-white sticky top-0 z-30 shadow-lg border-b border-amber-400/30">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl overflow-hidden ring-1 ring-amber-400/80 shrink-0 bg-[#0A1E46]">
+            <img src="ic_launcher-playstore.png" alt="Logo Dishub" class="dishub-logo-full"
+                 onerror="this.style.display='none'; document.getElementById('fallbackNavLogo').style.display='block';" />
+            <svg id="fallbackNavLogo" style="display:none;" viewBox="0 0 200 200" class="w-full h-full">
+              <rect width="200" height="200" rx="36" fill="#0A2463"/>
+              <circle cx="100" cy="100" r="82" fill="none" stroke="#EAB308" stroke-width="6"/>
+              <polygon points="100,65 122,122 100,110 78,122" fill="#EAB308"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none">SIPTerminal Bekasi</h1>
+              <span id="roleBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                Petugas
+              </span>
+            </div>
+            <p class="text-[11px] text-blue-200 mt-0.5">Dinas Perhubungan Kota Bekasi</p>
+          </div>
         </div>
-        <div>
-          <h1>Terminal Induk Kota Bekasi</h1>
-          <p id="sessionLabel">Memuat...</p>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button type="button" onclick="syncFromServer()" title="Muat Ulang Data Spreadsheet"
+                  class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-300 transition">
+            <svg id="syncIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+          </button>
+          <div class="hidden sm:block text-right">
+            <p id="userDisplayName" class="text-xs font-bold text-white leading-tight">Administrator</p>
+            <p id="userDisplayRole" class="text-[10px] text-amber-300">Akses Penuh (CRUD & PDF)</p>
+          </div>
+          <button type="button" onclick="logout()"
+                  class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+            </svg>
+            <span>Keluar</span>
+          </button>
         </div>
-      </div>
-      <div class="topbar-right">
-        <span id="roleBadge" class="role-chip">USER</span>
-        <button type="button" class="btn btn-sm btn-exit" onclick="onLogout()">Keluar</button>
       </div>
     </header>
 
-    <main class="content">
-      <div id="demoNotice" class="demo-notice">
-        Mode Akun Demo: Anda hanya dapat melihat data. Fitur tambah, edit, hapus, dan cetak/unduh dinonaktifkan.
-      </div>
-
-      <div class="controls">
-        <div class="dataset-pills">
-          <button type="button" class="pill-btn active" data-key="damriSoetta" onclick="switchDataset('damriSoetta', this)">
-            DAMRI Soetta (Kayuringin)
-          </button>
-          <button type="button" class="pill-btn" data-key="damriLampung" onclick="switchDataset('damriLampung', this)">
-            DAMRI Lampung (Kayuringin)
-          </button>
-          <button type="button" class="pill-btn" data-key="produksiTerminal" onclick="switchDataset('produksiTerminal', this)">
-            Produksi AKAP & AKDP
-          </button>
-        </div>
-
-        <div class="crud-actions">
-          <button type="button" id="btnAdd" class="btn btn-sm btn-add" onclick="openModalAdd()">+ Tambah Data</button>
-          <button type="button" id="btnPdf" class="btn btn-sm btn-pdf" onclick="printReport()">Cetak / Simpan PDF</button>
+    <!-- Demo Mode Banner -->
+    <div id="demoBanner" class="hidden bg-amber-100 border-b border-amber-300 text-amber-950 px-4 py-2.5">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 text-xs font-semibold">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-amber-500 text-white font-extrabold text-[10px] uppercase">Mode Demo</span>
+          <span>Anda masuk sebagai akun pemantau (Read-Only). Fitur Tambah, Edit, Hapus, dan Download PDF dinonaktifkan.</span>
         </div>
       </div>
+    </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead id="tblHead"></thead>
-          <tbody id="tblBody"></tbody>
-        </table>
+    <!-- Main Container -->
+    <main class="max-w-7xl w-full mx-auto px-4 py-5 flex-1 space-y-5">
+
+      <!-- Clean Report Header & Contrasting Terminal Tabs -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-blue-800">LAPORAN PRODUKSI ANGKUTAN</p>
+            <h2 id="reportMainTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+              DAMRI Basoetta (Terminal Kayuringin)
+            </h2>
+            <p id="reportSubTitle" class="text-xs text-slate-500 mt-0.5">
+              Rekapitulasi Keberangkatan & Kedatangan Bus AKAP DAMRI Bandara Soekarno-Hatta
+            </p>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btnAddData" onclick="openDataModal()"
+                    class="px-4 py-2.5 rounded-xl bg-[#0A1E46] hover:bg-blue-900 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+              </svg>
+              <span>Tambah Data</span>
+            </button>
+            <button type="button" id="btnDownloadPdf" onclick="exportToPDF()"
+                    class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+              <span>Download PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Contrasting Terminal Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+          <button type="button" onclick="selectTerminalTab('soetta')" id="tabBtn_soetta"
+                  class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span>1. DAMRI Basoetta</span>
+          </button>
+          <button type="button" onclick="selectTerminalTab('lampung')" id="tabBtn_lampung"
+                  class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span>2. DAMRI Lampung</span>
+          </button>
+          <button type="button" onclick="selectTerminalTab('induk')" id="tabBtn_induk"
+                  class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-orange-400"></span>
+            <span>3. Terminal Induk (AKAP & AKDP)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div id="kpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+      <!-- Daily Bar Chart Visualization -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900">Grafik Penumpang Harian (Kedatangan vs Keberangkatan)</h3>
+            <p class="text-[11px] text-slate-500">Sentuh atau arahkan kursor pada batang grafik untuk melihat rincian harian</p>
+          </div>
+          <div class="flex items-center gap-4 text-xs font-bold">
+            <span class="flex items-center gap-1.5"><span id="legendArrDot" class="w-3 h-3 rounded-sm bg-[#0A1E46]"></span> Kedatangan Pnp</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-500"></span> Keberangkatan Pnp</span>
+          </div>
+        </div>
+        <div class="overflow-x-auto pb-2">
+          <div id="dailyChartContainer" class="min-w-[680px] h-48 flex items-end gap-1.5 pt-6 px-2 border-b border-slate-200"></div>
+        </div>
+      </div>
+
+      <!-- Data Table Section (Printable PDF Area) -->
+      <div id="printableReportArea" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 id="tableHeaderTitle" class="text-sm sm:text-base font-extrabold text-slate-900">Tabel Rekapitulasi Harian</h3>
+            <p id="tableRecordCount" class="text-xs text-slate-500">Menampilkan 30 hari data operasional</p>
+          </div>
+          <div class="relative w-full sm:w-64" data-html2canvas-ignore="true">
+            <input type="text" id="searchInput" oninput="renderTable()" placeholder="Cari tanggal atau keterangan..."
+                   class="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead id="tableHead" class="bg-slate-900 text-white uppercase text-[11px] tracking-wider"></thead>
+            <tbody id="tableBody" class="divide-y divide-slate-200"></tbody>
+            <tfoot id="tableFoot" class="bg-slate-100 font-extrabold text-slate-900 border-t-2 border-slate-300"></tfoot>
+          </table>
+        </div>
       </div>
     </main>
   </section>
 
-  <!-- MODAL FORM TAMBAH / EDIT -->
-  <div id="crudModal" class="modal-bg">
-    <div class="modal-card">
-      <h3 id="modalHeading">Tambah Data</h3>
-      <form id="crudForm" onsubmit="onCrudSubmit(event)">
-        <div id="modalInputs" class="modal-grid"></div>
-        <div class="modal-foot">
-          <button type="button" class="btn btn-sm" style="background:#e2e8f0;color:#0f172a;" onclick="closeCrudModal()">Batal</button>
-          <button type="submit" class="btn btn-sm btn-primary">Simpan</button>
+  <!-- ==================== MODAL TAMBAH / EDIT DATA (DENGAN IKON KALENDER) ==================== -->
+  <div id="dataModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden border border-slate-200 animate-fadeIn">
+      <div class="bg-[#0A1E46] px-6 py-4 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2.5">
+          <img src="ic_launcher-playstore.png" alt="Logo" class="w-7 h-7 rounded-lg object-cover" onerror="this.style.display='none'" />
+          <h3 id="modalTitle" class="text-base font-extrabold">Tambah Data Produksi Harian</h3>
+        </div>
+        <button type="button" onclick="closeDataModal()" class="text-slate-300 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <form id="productionForm" onsubmit="saveProductionData(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+        <input type="hidden" id="editRowIndex" value="-1" />
+
+        <!-- Interactive Date Picker with Clickable Calendar Icon for ALL Tabs -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal Operasional</label>
+          <div class="relative flex items-center">
+            <input type="date" id="fieldTanggal" required
+                   class="w-full pl-3.5 pr-11 py-2.5 text-sm font-semibold text-slate-800 bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800 focus:bg-white transition cursor-pointer" />
+            <button type="button" onclick="triggerCalendarPicker()" title="Pilih Tanggal di Kalender"
+                    class="absolute right-2 p-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-900 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Fields for DAMRI Basoetta & DAMRI Lampung -->
+        <div id="damriFieldsGroup" class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kedatangan (Bus)</label>
+            <input type="number" id="fieldArrBus" min="0" value="0"
+                   class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kedatangan (Pnp)</label>
+            <input type="number" id="fieldArrPnp" min="0" value="0"
+                   class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Keberangkatan (Bus)</label>
+            <input type="number" id="fieldDepBus" min="0" value="0"
+                   class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Keberangkatan (Pnp)</label>
+            <input type="number" id="fieldDepPnp" min="0" value="0"
+                   class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan (Opsional)</label>
+            <input type="text" id="fieldKet" placeholder="Catatan operasional..."
+                   class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800" />
+          </div>
+        </div>
+
+        <!-- Fields for Terminal Induk (AKAP & AKDP) -->
+        <div id="indukFieldsGroup" class="hidden space-y-3">
+          <div class="p-3 rounded-xl bg-orange-50/70 border border-orange-200 space-y-2.5">
+            <p class="text-[11px] font-extrabold uppercase text-orange-800">Angkutan AKAP</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Datang Kendaraan</label>
+                <input type="number" id="indukAkapArrBus" min="0" value="0" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Datang Penumpang</label>
+                <input type="number" id="indukAkapArrPnp" min="0" value="0" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Berangkat Kendaraan</label>
+                <input type="number" id="indukAkapDepBus" min="0" value="0" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Berangkat Penumpang</label>
+                <input type="number" id="indukAkapDepPnp" min="0" value="0" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg" />
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2.5">
+            <p class="text-[11px] font-extrabold uppercase text-blue-900">Angkutan AKDP</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Datang Kendaraan</label>
+                <input type="number" id="indukAkdpArrBus" min="0" value="0" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Datang Penumpang</label>
+                <input type="number" id="indukAkdpArrPnp" min="0" value="0" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Berangkat Kendaraan</label>
+                <input type="number" id="indukAkdpDepBus" min="0" value="0" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Berangkat Penumpang</label>
+                <input type="number" id="indukAkdpDepPnp" min="0" value="0" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-200">
+          <button type="button" onclick="closeDataModal()"
+                  class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100">
+            Batal
+          </button>
+          <button type="submit" id="btnSaveModal"
+                  class="px-5 py-2.5 rounded-xl bg-[#0A1E46] hover:bg-blue-900 text-white text-xs font-bold shadow">
+            Simpan ke Database
+          </button>
         </div>
       </form>
     </div>
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzBu-vaCs5tCBkTp5pLVj0bu4b6_8SKoiHppKcSByoMrEpDggynodXVJwroAL_3xL07/exec";
+    // ==================== KONFIGURASI BACKEND SPREADSHEET ====================
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx_XS6Co6lQApIU9G4ZRRMIubcM9w5ObBUmkVblOCbOZQ8Sf5bpID-EercrZFYlpd39/exec';
 
-    const DATASETS = {
-      damriSoetta: {
-        sheetName: "DamriSoetta",
-        cols: ["no", "tanggal", "kedatangan_bus", "kedatangan_pnp", "keberangkatan_bus", "keberangkatan_pnp", "ket"],
-        headers: ["No", "Tanggal", "Datang Bus", "Datang PNP", "Berangkat Bus", "Berangkat PNP", "Ket"]
-      },
-      damriLampung: {
-        sheetName: "DamriLampung",
-        cols: ["no", "tanggal", "kedatangan_bus", "kedatangan_pnp", "keberangkatan_bus", "keberangkatan_pnp", "ket"],
-        headers: ["No", "Tanggal", "Datang Bus", "Datang PNP", "Berangkat Bus", "Berangkat PNP", "Ket"]
-      },
-      produksiTerminal: {
-        sheetName: "ProduksiTerminal",
-        cols: [
-          "no", "tanggal",
-          "akap_datang_kend", "akap_datang_pnp", "akap_berangkat_kend", "akap_berangkat_pnp",
-          "akdp_datang_kend", "akdp_datang_pnp", "akdp_berangkat_kend", "akdp_berangkat_pnp",
-          "total_datang_kend", "total_datang_pnp", "total_berangkat_kend", "total_berangkat_pnp"
-        ],
-        headers: [
-          "No", "Tanggal",
-          "AKAP Datang Kend", "AKAP Datang PNP", "AKAP Berangkat Kend", "AKAP Berangkat PNP",
-          "AKDP Datang Kend", "AKDP Datang PNP", "AKDP Berangkat Kend", "AKDP Berangkat PNP",
-          "Total Datang Kend", "Total Datang PNP", "Total Berangkat Kend", "Total Berangkat PNP"
-        ]
-      }
+    let currentUser = null;
+    let currentTab = 'soetta';
+
+    // ==================== DATASET NOVEMBER 2026 ====================
+    const dbData = {
+      soetta: [
+        ['01 November 2026',21,145,33,284,''],['02 November 2026',22,136,36,365,''],['03 November 2026',20,125,34,309,''],
+        ['04 November 2026',20,116,34,337,''],['05 November 2026',18,115,34,297,''],['06 November 2026',19,240,33,233,''],
+        ['07 November 2026',24,258,37,170,''],['08 November 2026',22,150,35,287,''],['09 November 2026',19,104,35,432,''],
+        ['10 November 2026',21,134,36,347,''],['11 November 2026',19,162,35,370,''],['12 November 2026',24,202,34,281,''],
+        ['13 November 2026',19,243,31,249,''],['14 November 2026',23,250,34,187,''],['15 November 2026',24,182,34,281,''],
+        ['16 November 2026',20,99,34,364,''],['17 November 2026',19,138,34,376,''],['18 November 2026',20,148,34,371,''],
+        ['19 November 2026',19,152,34,302,''],['20 November 2026',19,239,34,283,''],['21 November 2026',22,263,33,210,''],
+        ['22 November 2026',22,176,32,281,''],['23 November 2026',21,150,35,391,''],['24 November 2026',20,144,35,343,''],
+        ['25 November 2026',19,170,34,372,''],['26 November 2026',19,161,34,279,''],['27 November 2026',21,233,35,252,''],
+        ['28 November 2026',20,260,30,198,''],['29 November 2026',21,184,31,263,''],['30 November 2026',21,115,35,384,'']
+      ],
+      lampung: [
+        ['01 November 2026',2,36,2,57,''],['02 November 2026',2,37,2,37,''],['03 November 2026',2,29,2,29,''],
+        ['04 November 2026',2,37,2,28,''],['05 November 2026',2,24,2,17,''],['06 November 2026',2,53,2,47,''],
+        ['07 November 2026',2,45,2,53,''],['08 November 2026',2,35,2,48,''],['09 November 2026',2,35,2,40,''],
+        ['10 November 2026',2,35,2,25,''],['11 November 2026',2,31,2,25,''],['12 November 2026',2,28,2,16,''],
+        ['13 November 2026',2,33,2,37,''],['14 November 2026',2,35,2,28,''],['15 November 2026',2,25,2,55,''],
+        ['16 November 2026',2,41,2,43,''],['17 November 2026',2,36,2,19,''],['18 November 2026',2,28,2,40,''],
+        ['19 November 2026',2,41,2,55,''],['20 November 2026',2,36,2,52,''],['21 November 2026',2,38,2,26,''],
+        ['22 November 2026',2,43,2,48,''],['23 November 2026',2,31,2,35,''],['24 November 2026',2,28,2,13,''],
+        ['25 November 2026',2,31,2,23,''],['26 November 2026',2,47,2,15,''],['27 November 2026',2,40,2,39,''],
+        ['28 November 2026',2,53,2,23,''],['29 November 2026',2,37,2,46,''],['30 November 2026',2,27,2,29,'']
+      ],
+      induk: [
+        ['01-Nov-26',49,227,30,169,152,753,135,640],['02-Nov-26',50,215,29,145,150,573,128,637],
+        ['03-Nov-26',50,166,33,180,160,593,139,669],['04-Nov-26',49,210,26,117,149,659,133,620],
+        ['05-Nov-26',47,188,26,130,151,583,126,596],['06-Nov-26',41,129,32,158,150,514,140,670],
+        ['07-Nov-26',50,200,28,140,145,684,132,621],['08-Nov-26',47,197,24,138,144,570,127,661],
+        ['09-Nov-26',45,199,29,151,158,583,131,619],['10-Nov-26',54,201,25,108,148,633,129,605],
+        ['11-Nov-26',48,196,29,160,136,504,122,567],['12-Nov-26',47,144,27,140,163,560,144,711],
+        ['13-Nov-26',52,186,27,121,155,630,140,652],['14-Nov-26',41,166,23,132,144,512,132,710],
+        ['15-Nov-26',45,168,27,140,165,556,145,767],['16-Nov-26',56,221,36,188,162,670,130,592],
+        ['17-Nov-26',41,175,40,206,142,511,139,615],['18-Nov-26',46,189,26,128,160,758,128,658],
+        ['19-Nov-26',52,204,33,171,151,601,138,796],['20-Nov-26',39,179,25,131,138,528,130,543],
+        ['21-Nov-26',45,171,28,145,167,615,138,685],['22-Nov-26',54,218,31,186,153,626,134,705],
+        ['23-Nov-26',46,189,24,119,136,523,125,587],['24-Nov-26',46,180,32,152,165,601,124,615],
+        ['25-Nov-26',54,219,40,222,154,887,134,649],['26-Nov-26',44,164,28,146,137,607,129,579],
+        ['27-Nov-26',47,188,28,152,163,598,124,615],['28-Nov-26',51,197,37,204,162,707,136,738],
+        ['29-Nov-26',48,186,25,131,153,603,130,543],['30-Nov-26',52,191,30,140,145,631,132,585]
+      ]
     };
 
-    let activeUser = null;
-    let storeData = { damriSoetta: [], damriLampung: [], produksiTerminal: [] };
-    let currentKey = "damriSoetta";
-    let editRowNum = null;
+    const localUsers = [
+      { nama: 'Administrator Dishub', username: 'admin', password: 'admin123', role: 'admin' }
+    ];
 
-    function isReadOnlyDemo() {
-      return !activeUser || activeUser.role === "demo" || activeUser.username === "demo";
-    }
-
-    function toggleAuthTab(mode) {
-      document.getElementById("btnShowLogin").classList.toggle("active", mode === "login");
-      document.getElementById("btnShowRegister").classList.toggle("active", mode === "register");
-      document.getElementById("formLogin").style.display = mode === "login" ? "block" : "none";
-      document.getElementById("formRegister").style.display = mode === "register" ? "block" : "none";
-      document.getElementById("authMsg").textContent = "";
-    }
-
-    async function callApi(payload) {
-      const resp = await fetch(SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      return await resp.json();
-    }
-
-    async function onLoginSubmit(e) {
-      e.preventDefault();
-      document.getElementById("authMsg").textContent = "Memeriksa akun...";
-      const username = document.getElementById("loginUser").value.trim();
-      const password = document.getElementById("loginPass").value;
-
+    // ==================== HELPER API CALL ====================
+    async function callAppsScript(payload) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
       try {
-        const res = await callApi({ action: "login", username, password });
-        if (res.status !== "success") {
-          document.getElementById("authMsg").textContent = res.message || "Login gagal";
-          return;
-        }
-        await enterDashboard(res.user);
-      } catch (err) {
-        document.getElementById("authMsg").textContent = "Gagal terhubung ke server: " + err.message;
-      }
-    }
-
-    async function onRegisterSubmit(e) {
-      e.preventDefault();
-      document.getElementById("authMsg").textContent = "Mendaftarkan akun...";
-      const nama = document.getElementById("regName").value.trim();
-      const username = document.getElementById("regUser").value.trim();
-      const password = document.getElementById("regPass").value;
-
-      try {
-        const res = await callApi({ action: "register", nama, username, password });
-        if (res.status !== "success") {
-          document.getElementById("authMsg").textContent = res.message || "Pendaftaran gagal";
-          return;
-        }
-        await enterDashboard(res.user);
-      } catch (err) {
-        document.getElementById("authMsg").textContent = "Gagal terhubung ke server: " + err.message;
-      }
-    }
-
-    async function onDemoLogin() {
-      document.getElementById("authMsg").textContent = "Masuk sebagai Akun Demo...";
-      try {
-        const res = await callApi({ action: "login", username: "demo", password: "" });
-        if (res.status !== "success") {
-          document.getElementById("authMsg").textContent = res.message || "Gagal masuk akun demo";
-          return;
-        }
-        await enterDashboard({
-          ...res.user,
-          role: "demo",
-          canAdd: false,
-          canEdit: false,
-          canDelete: false,
-          canDownload: false
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
+        clearTimeout(timeoutId);
+        return await res.json();
       } catch (err) {
-        document.getElementById("authMsg").textContent = "Gagal terhubung ke server: " + err.message;
+        clearTimeout(timeoutId);
+        return null;
       }
     }
 
-    async function enterDashboard(user) {
-      activeUser = user;
-      document.getElementById("authView").style.display = "none";
-      document.getElementById("appView").style.display = "block";
-
-      const demo = isReadOnlyDemo();
-      document.getElementById("sessionLabel").textContent = `${user.nama} (@${user.username})`;
-
-      const badge = document.getElementById("roleBadge");
-      badge.textContent = demo ? "DEMO (HANYA LIHAT)" : String(user.role || "OPERATOR").toUpperCase();
-      badge.classList.toggle("demo", demo);
-
-      document.getElementById("demoNotice").style.display = demo ? "block" : "none";
-      document.getElementById("btnAdd").style.display = demo ? "none" : "inline-block";
-      document.getElementById("btnPdf").style.display = demo ? "none" : "inline-block";
-
-      await fetchAllTables();
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        success: 'bg-emerald-600 text-white border-emerald-400',
+        error: 'bg-rose-600 text-white border-rose-400',
+        warning: 'bg-amber-500 text-slate-950 border-amber-300',
+        info: 'bg-[#0A1E46] text-white border-blue-400'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs font-bold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      el.innerHTML = `<span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
     }
 
-    async function fetchAllTables() {
-      const res = await callApi({ action: "getData", token: activeUser.token });
-      if (res.status === "success" && res.data) {
-        storeData = res.data;
-        renderGrid();
+    // ==================== AUTH LOGIC ====================
+    function switchAuthTab(mode) {
+      const indicator = document.getElementById('authTabIndicator');
+      const loginForm = document.getElementById('loginForm');
+      const regForm = document.getElementById('registerForm');
+      const btnLogin = document.getElementById('btnTabLogin');
+      const btnReg = document.getElementById('btnTabRegister');
+
+      if (mode === 'login') {
+        indicator.style.transform = 'translateX(0%)';
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        btnLogin.classList.replace('text-slate-600', 'text-white');
+        btnReg.classList.replace('text-white', 'text-slate-600');
       } else {
-        alert(res.message || "Gagal memuat data");
+        indicator.style.transform = 'translateX(100%)';
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        btnReg.classList.replace('text-slate-600', 'text-white');
+        btnLogin.classList.replace('text-white', 'text-slate-600');
       }
     }
 
-    function switchDataset(key, btnEl) {
-      currentKey = key;
-      document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      renderGrid();
+    function togglePasswordVisibility(inputId) {
+      const input = document.getElementById(inputId);
+      input.type = input.type === 'password' ? 'text' : 'password';
     }
 
-    function renderGrid() {
-      const ds = DATASETS[currentKey];
-      const rows = storeData[currentKey] || [];
-      const demo = isReadOnlyDemo();
+    async function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      const btn = document.getElementById('btnLoginSubmit');
+      btn.disabled = true;
+      btn.querySelector('span').textContent = 'Memverifikasi...';
 
-      document.getElementById("tblHead").innerHTML = `<tr>${
-        ds.headers.map(h => `<th>${h}</th>`).join("")
-      }${demo ? "" : "<th>Aksi</th>"}</tr>`;
+      const res = await callAppsScript({ action: 'login', username, password });
+      btn.disabled = false;
+      btn.querySelector('span').textContent = 'Masuk ke Dashboard';
 
-      if (!rows.length) {
-        const span = ds.cols.length + (demo ? 0 : 1);
-        document.getElementById("tblBody").innerHTML = `<tr><td colspan="${span}">Belum ada data</td></tr>`;
+      if (res && res.status === 'success') {
+        enterDashboard(res.user);
+        syncFromServer();
         return;
       }
 
-      document.getElementById("tblBody").innerHTML = rows.map((item, idx) => {
-        const sheetRow = idx + 2;
-        const tds = ds.cols.map(c => `<td>${item[c] ?? ""}</td>`).join("");
-        const actions = demo
-          ? ""
-          : `<td>
-              <button type="button" class="btn btn-edit" onclick="openModalEdit(${sheetRow}, ${idx})">Edit</button>
-              ${activeUser.role === "admin"
-                ? `<button type="button" class="btn btn-del" onclick="removeRow(${sheetRow})">Hapus</button>`
-                : ""}
-            </td>`;
-        return `<tr>${tds}${actions}</tr>`;
-      }).join("");
+      const found = localUsers.find(u => u.username === username && u.password === password);
+      if (found) {
+        enterDashboard(found);
+        syncFromServer();
+      } else {
+        showToast(res?.message || 'Username atau password salah!', 'error');
+      }
     }
 
-    function openModalAdd() {
-      if (isReadOnlyDemo()) return;
-      editRowNum = null;
-      const ds = DATASETS[currentKey];
-      document.getElementById("modalHeading").textContent = "Tambah Data";
-      document.getElementById("modalInputs").innerHTML = ds.cols.map((col, i) => `
-        <div class="field">
-          <label>${ds.headers[i]}</label>
-          <input type="text" name="${col}" value="${col === "no" ? (storeData[currentKey].length + 1) : ""}" />
-        </div>
-      `).join("");
-      document.getElementById("crudModal").style.display = "flex";
-    }
-
-    function openModalEdit(sheetRow, idx) {
-      if (isReadOnlyDemo()) return;
-      editRowNum = sheetRow;
-      const ds = DATASETS[currentKey];
-      const rowData = storeData[currentKey][idx] || {};
-      document.getElementById("modalHeading").textContent = `Edit Data (Baris ${sheetRow})`;
-      document.getElementById("modalInputs").innerHTML = ds.cols.map((col, i) => `
-        <div class="field">
-          <label>${ds.headers[i]}</label>
-          <input type="text" name="${col}" value="${String(rowData[col] ?? "").replace(/"/g, "&quot;")}" />
-        </div>
-      `).join("");
-      document.getElementById("crudModal").style.display = "flex";
-    }
-
-    function closeCrudModal() {
-      document.getElementById("crudModal").style.display = "none";
-    }
-
-    async function onCrudSubmit(e) {
+    async function handleRegister(e) {
       e.preventDefault();
-      if (isReadOnlyDemo()) return;
-      const ds = DATASETS[currentKey];
-      const fd = new FormData(e.target);
-      const record = {};
-      ds.cols.forEach(c => {
-        const val = fd.get(c);
-        record[c] = val !== null && val !== "" && !isNaN(val) && c !== "tanggal" && c !== "ket"
-          ? Number(val)
-          : (val || "");
-      });
+      const nama = document.getElementById('regNama').value.trim();
+      const username = document.getElementById('regUsername').value.trim();
+      const password = document.getElementById('regPassword').value.trim();
+      const btn = document.getElementById('btnRegisterSubmit');
+      btn.disabled = true;
+      btn.textContent = 'Mendaftarkan...';
 
-      const payload = editRowNum
-        ? { action: "updateRecord", token: activeUser.token, sheetName: ds.sheetName, rowNumber: editRowNum, record }
-        : { action: "addRecord", token: activeUser.token, sheetName: ds.sheetName, record };
+      const res = await callAppsScript({ action: 'register', nama, username, password });
+      btn.disabled = false;
+      btn.textContent = 'Daftarkan Akun Petugas';
 
-      const res = await callApi(payload);
-      if (res.status === "success") {
-        closeCrudModal();
-        await fetchAllTables();
+      if (res && res.status === 'success') {
+        showToast('Akun berhasil didaftarkan ke Spreadsheet! Silakan masuk.', 'success');
+        switchAuthTab('login');
+        document.getElementById('loginUsername').value = username;
+        document.getElementById('loginPassword').value = password;
+        return;
+      }
+
+      if (localUsers.some(u => u.username === username)) {
+        showToast('Username sudah digunakan!', 'error');
       } else {
-        alert(res.message || "Gagal menyimpan data");
+        localUsers.push({ nama, username, password, role: 'petugas' });
+        showToast('Akun tersimpan! Silakan login.', 'success');
+        switchAuthTab('login');
+        document.getElementById('loginUsername').value = username;
+        document.getElementById('loginPassword').value = password;
       }
     }
 
-    async function removeRow(sheetRow) {
-      if (isReadOnlyDemo() || activeUser.role !== "admin") return;
-      if (!confirm(`Hapus baris ke-${sheetRow}?`)) return;
-      const ds = DATASETS[currentKey];
-      const res = await callApi({
-        action: "deleteRecord",
-        token: activeUser.token,
-        sheetName: ds.sheetName,
-        rowNumber: sheetRow
-      });
-      if (res.status === "success") {
-        await fetchAllTables();
+    function loginAsDemo() {
+      enterDashboard({ nama: 'Pengunjung Demo', username: 'demo', role: 'demo' });
+      syncFromServer();
+    }
+
+    function enterDashboard(user) {
+      currentUser = user;
+      document.getElementById('authSection').classList.add('hidden');
+      document.getElementById('dashboardSection').classList.remove('hidden');
+
+      const isDemo = user.role === 'demo';
+      document.getElementById('userDisplayName').textContent = user.nama;
+      document.getElementById('userDisplayRole').textContent = isDemo ? 'Mode Lihat Saja (Read-Only)' : 'Akses Penuh (CRUD & PDF)';
+
+      const badge = document.getElementById('roleBadge');
+      badge.textContent = isDemo ? 'Demo' : 'Petugas';
+      badge.className = isDemo
+        ? 'px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-400/30'
+        : 'px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+
+      document.getElementById('demoBanner').classList.toggle('hidden', !isDemo);
+
+      const btnAdd = document.getElementById('btnAddData');
+      const btnPdf = document.getElementById('btnDownloadPdf');
+      if (isDemo) {
+        btnAdd.classList.add('opacity-50', 'cursor-not-allowed');
+        btnPdf.classList.add('opacity-50', 'cursor-not-allowed');
       } else {
-        alert(res.message || "Gagal menghapus data");
+        btnAdd.classList.remove('opacity-50', 'cursor-not-allowed');
+        btnPdf.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+
+      selectTerminalTab('soetta');
+      showToast(`Selamat datang, ${user.nama}`, 'success');
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById('dashboardSection').classList.add('hidden');
+      document.getElementById('authSection').classList.remove('hidden');
+    }
+
+    async function syncFromServer() {
+      const icon = document.getElementById('syncIcon');
+      icon.classList.add('animate-spin');
+      const res = await callAppsScript({ action: 'getData' });
+      icon.classList.remove('animate-spin');
+
+      if (res && res.status === 'success' && res.data) {
+        if (Array.isArray(res.data.soetta) && res.data.soetta.length) dbData.soetta = res.data.soetta;
+        if (Array.isArray(res.data.lampung) && res.data.lampung.length) dbData.lampung = res.data.lampung;
+        if (Array.isArray(res.data.induk) && res.data.induk.length) dbData.induk = res.data.induk;
+        renderDashboardContent();
       }
     }
 
-    function printReport() {
-      if (isReadOnlyDemo()) return;
-      window.print();
+    // ==================== TAB NAVIGATION & CONTRASTING COLORS ====================
+    function selectTerminalTab(tabKey) {
+      currentTab = tabKey;
+
+      const meta = {
+        soetta: {
+          title: 'DAMRI Basoetta (Terminal Kayuringin)',
+          sub: 'Rekapitulasi Keberangkatan & Kedatangan Bus AKAP DAMRI Bandara Soekarno-Hatta',
+          barColor: '#0A1E46',
+          dotClass: 'bg-[#0A1E46]'
+        },
+        lampung: {
+          title: 'DAMRI Lampung (Terminal Kayuringin)',
+          sub: 'Rekapitulasi Keberangkatan & Kedatangan Bus AKAP DAMRI Lintas Sumatera',
+          barColor: '#059669',
+          dotClass: 'bg-emerald-600'
+        },
+        induk: {
+          title: 'Terminal Induk Kota Bekasi (AKAP & AKDP)',
+          sub: 'Laporan Data Produksi Kendaraan & Penumpang Angkutan AKAP dan AKDP',
+          barColor: '#EA580C',
+          dotClass: 'bg-orange-600'
+        }
+      }[tabKey];
+
+      document.getElementById('reportMainTitle').textContent = meta.title;
+      document.getElementById('reportSubTitle').textContent = meta.sub;
+      document.getElementById('legendArrDot').className = `w-3 h-3 rounded-sm ${meta.dotClass}`;
+
+      // Style 3 Contrasting Buttons
+      const styles = {
+        soetta: {
+          active: 'bg-[#0A1E46] text-white ring-2 ring-amber-400',
+          inactive: 'bg-blue-50 text-blue-950 border border-blue-200 hover:bg-blue-100'
+        },
+        lampung: {
+          active: 'bg-emerald-600 text-white ring-2 ring-emerald-300',
+          inactive: 'bg-emerald-50 text-emerald-950 border border-emerald-200 hover:bg-emerald-100'
+        },
+        induk: {
+          active: 'bg-orange-600 text-white ring-2 ring-orange-300',
+          inactive: 'bg-orange-50 text-orange-950 border border-orange-200 hover:bg-orange-100'
+        }
+      };
+
+      ['soetta', 'lampung', 'induk'].forEach(key => {
+        const btn = document.getElementById(`tabBtn_${key}`);
+        btn.className = `py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 shadow-sm ${
+          key === tabKey ? styles[key].active : styles[key].inactive
+        }`;
+      });
+
+      renderDashboardContent();
     }
 
-    function onLogout() {
-      activeUser = null;
-      storeData = { damriSoetta: [], damriLampung: [], produksiTerminal: [] };
-      document.getElementById("appView").style.display = "none";
-      document.getElementById("authView").style.display = "flex";
-      document.getElementById("loginPass").value = "";
-      document.getElementById("authMsg").textContent = "";
+    function renderDashboardContent() {
+      renderKPIs();
+      renderChart();
+      renderTable();
+    }
+
+    // ==================== KPI & CHART ====================
+    function renderKPIs() {
+      const rows = dbData[currentTab];
+      let totArrBus = 0, totArrPnp = 0, totDepBus = 0, totDepPnp = 0;
+
+      if (currentTab === 'induk') {
+        rows.forEach(r => {
+          totArrBus += Number(r[1]) + Number(r[5]);
+          totArrPnp += Number(r[2]) + Number(r[6]);
+          totDepBus += Number(r[3]) + Number(r[7]);
+          totDepPnp += Number(r[4]) + Number(r[8]);
+        });
+      } else {
+        rows.forEach(r => {
+          totArrBus += Number(r[1]);
+          totArrPnp += Number(r[2]);
+          totDepBus += Number(r[3]);
+          totDepPnp += Number(r[4]);
+        });
+      }
+
+      const cards = [
+        { label: 'Total Kedatangan Armada', val: totArrBus.toLocaleString('id-ID'), unit: 'Bus / Kendaraan', accent: 'border-l-blue-800' },
+        { label: 'Total Kedatangan Penumpang', val: totArrPnp.toLocaleString('id-ID'), unit: 'Penumpang', accent: 'border-l-emerald-600' },
+        { label: 'Total Keberangkatan Armada', val: totDepBus.toLocaleString('id-ID'), unit: 'Bus / Kendaraan', accent: 'border-l-orange-600' },
+        { label: 'Total Keberangkatan Penumpang', val: totDepPnp.toLocaleString('id-ID'), unit: 'Penumpang', accent: 'border-l-amber-500' }
+      ];
+
+      document.getElementById('kpiGrid').innerHTML = cards.map(c => `
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 border-l-4 ${c.accent}">
+          <p class="text-[11px] font-bold text-slate-500 uppercase">${c.label}</p>
+          <p class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">${c.val}</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">${c.unit}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderChart() {
+      const rows = dbData[currentTab];
+      const container = document.getElementById('dailyChartContainer');
+      const barColors = { soetta: '#0A1E46', lampung: '#059669', induk: '#EA580C' };
+      const activeBarColor = barColors[currentTab];
+
+      const points = rows.map(r => {
+        const day = String(r[0]).slice(0, 2);
+        const arr = currentTab === 'induk' ? Number(r[2]) + Number(r[6]) : Number(r[2]);
+        const dep = currentTab === 'induk' ? Number(r[4]) + Number(r[8]) : Number(r[4]);
+        return { label: r[0], day, arr, dep };
+      });
+
+      const maxVal = Math.max(...points.map(p => Math.max(p.arr, p.dep)), 10);
+
+      container.innerHTML = points.map(p => {
+        const hArr = Math.max(Math.round((p.arr / maxVal) * 140), 4);
+        const hDep = Math.max(Math.round((p.dep / maxVal) * 140), 4);
+        return `
+          <div class="flex-1 flex flex-col items-center group relative" title="${p.label} | Datang: ${p.arr} Pnp, Berangkat: ${p.dep} Pnp">
+            <div class="w-full flex items-end justify-center gap-0.5 h-36">
+              <div style="height:${hArr}px; background-color:${activeBarColor}" class="w-2.5 rounded-t transition-all group-hover:opacity-80"></div>
+              <div style="height:${hDep}px" class="w-2.5 bg-amber-500 rounded-t transition-all group-hover:opacity-80"></div>
+            </div>
+            <span class="text-[10px] font-bold text-slate-500 mt-1.5">${p.day}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== TABLE RENDERING ====================
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const rows = dbData[currentTab];
+      const isDemo = currentUser?.role === 'demo';
+      const head = document.getElementById('tableHead');
+      const body = document.getElementById('tableBody');
+      const foot = document.getElementById('tableFoot');
+
+      document.getElementById('tableRecordCount').textContent = `Menampilkan ${rows.length} baris data produksi`;
+
+      if (currentTab === 'induk') {
+        head.innerHTML = `
+          <tr>
+            <th class="px-3 py-3 text-center">No</th>
+            <th class="px-3 py-3">Tanggal</th>
+            <th class="px-3 py-3 text-right">AKAP Dtg Bus</th>
+            <th class="px-3 py-3 text-right">AKAP Dtg Pnp</th>
+            <th class="px-3 py-3 text-right">AKAP Brk Bus</th>
+            <th class="px-3 py-3 text-right">AKAP Brk Pnp</th>
+            <th class="px-3 py-3 text-right">AKDP Dtg Bus</th>
+            <th class="px-3 py-3 text-right">AKDP Dtg Pnp</th>
+            <th class="px-3 py-3 text-right">AKDP Brk Bus</th>
+            <th class="px-3 py-3 text-right">AKDP Brk Pnp</th>
+            <th class="px-3 py-3 text-center" data-html2canvas-ignore="true">Aksi</th>
+          </tr>
+        `;
+
+        let sums = [0,0,0,0,0,0,0,0];
+        body.innerHTML = rows.map((r, idx) => {
+          for (let i = 0; i < 8; i++) sums[i] += Number(r[i + 1] || 0);
+          if (q && !String(r[0]).toLowerCase().includes(q)) return '';
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="px-3 py-2.5 text-center font-semibold text-slate-500">${idx + 1}</td>
+              <td class="px-3 py-2.5 font-bold text-slate-900 whitespace-nowrap">${r[0]}</td>
+              <td class="px-3 py-2.5 text-right">${r[1]}</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-blue-900">${r[2]}</td>
+              <td class="px-3 py-2.5 text-right">${r[3]}</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-orange-700">${r[4]}</td>
+              <td class="px-3 py-2.5 text-right">${r[5]}</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-blue-900">${r[6]}</td>
+              <td class="px-3 py-2.5 text-right">${r[7]}</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-orange-700">${r[8]}</td>
+              <td class="px-3 py-2.5 text-center whitespace-nowrap" data-html2canvas-ignore="true">
+                ${actionButtonsHtml(idx, isDemo)}
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        foot.innerHTML = `
+          <tr>
+            <td colspan="2" class="px-3 py-3 text-right">TOTAL KESELURUHAN</td>
+            ${sums.map(s => `<td class="px-3 py-3 text-right">${s.toLocaleString('id-ID')}</td>`).join('')}
+            <td data-html2canvas-ignore="true"></td>
+          </tr>
+        `;
+      } else {
+        head.innerHTML = `
+          <tr>
+            <th class="px-4 py-3 text-center w-12">No</th>
+            <th class="px-4 py-3">Tanggal</th>
+            <th class="px-4 py-3 text-right">Kedatangan (Bus)</th>
+            <th class="px-4 py-3 text-right">Kedatangan (Pnp)</th>
+            <th class="px-4 py-3 text-right">Keberangkatan (Bus)</th>
+            <th class="px-4 py-3 text-right">Keberangkatan (Pnp)</th>
+            <th class="px-4 py-3">Keterangan</th>
+            <th class="px-4 py-3 text-center" data-html2canvas-ignore="true">Aksi</th>
+          </tr>
+        `;
+
+        let s1 = 0, s2 = 0, s3 = 0, s4 = 0;
+        body.innerHTML = rows.map((r, idx) => {
+          s1 += Number(r[1] || 0); s2 += Number(r[2] || 0);
+          s3 += Number(r[3] || 0); s4 += Number(r[4] || 0);
+          if (q && !`${r[0]} ${r[5] || ''}`.toLowerCase().includes(q)) return '';
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 text-center font-semibold text-slate-500">${idx + 1}</td>
+              <td class="px-4 py-2.5 font-bold text-slate-900 whitespace-nowrap">${r[0]}</td>
+              <td class="px-4 py-2.5 text-right">${r[1]}</td>
+              <td class="px-4 py-2.5 text-right font-bold text-blue-900">${r[2]}</td>
+              <td class="px-4 py-2.5 text-right">${r[3]}</td>
+              <td class="px-4 py-2.5 text-right font-bold text-amber-700">${r[4]}</td>
+              <td class="px-4 py-2.5 text-slate-500">${r[5] || '-'}</td>
+              <td class="px-4 py-2.5 text-center whitespace-nowrap" data-html2canvas-ignore="true">
+                ${actionButtonsHtml(idx, isDemo)}
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        foot.innerHTML = `
+          <tr>
+            <td colspan="2" class="px-4 py-3 text-right">TOTAL</td>
+            <td class="px-4 py-3 text-right">${s1.toLocaleString('id-ID')}</td>
+            <td class="px-4 py-3 text-right">${s2.toLocaleString('id-ID')}</td>
+            <td class="px-4 py-3 text-right">${s3.toLocaleString('id-ID')}</td>
+            <td class="px-4 py-3 text-right">${s4.toLocaleString('id-ID')}</td>
+            <td colspan="2"></td>
+          </tr>
+        `;
+      }
+    }
+
+    function actionButtonsHtml(idx, isDemo) {
+      if (isDemo) {
+        return `<span class="px-2 py-1 rounded bg-slate-100 text-slate-400 text-[10px] font-bold">Terkunci</span>`;
+      }
+      return `
+        <div class="inline-flex items-center gap-1">
+          <button type="button" onclick="openDataModal(${idx})" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[11px]">Edit</button>
+          <button type="button" onclick="deleteRowData(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-[11px]">Hapus</button>
+        </div>
+      `;
+    }
+
+    // ==================== DATE PARSING & FORMATTING FOR CALENDAR PICKER ====================
+    const BULAN_LONG = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    const BULAN_SHORT = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+
+    function parseIndonesianDateToISO(str) {
+      if (!str) return '2026-12-01';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+
+      // Format: "01 November 2026"
+      const partsSpace = str.trim().split(' ');
+      if (partsSpace.length === 3) {
+        const dd = partsSpace[0].padStart(2, '0');
+        const mIdx = BULAN_LONG.findIndex(b => b.toLowerCase() === partsSpace[1].toLowerCase());
+        const yyyy = partsSpace[2];
+        if (mIdx >= 0) return `${yyyy}-${String(mIdx + 1).padStart(2, '0')}-${dd}`;
+      }
+
+      // Format: "01-Nov-26"
+      const partsDash = str.trim().split('-');
+      if (partsDash.length === 3) {
+        const dd = partsDash[0].padStart(2, '0');
+        const mIdx = BULAN_SHORT.findIndex(b => b.toLowerCase() === partsDash[1].toLowerCase());
+        const yyyy = partsDash[2].length === 2 ? `20${partsDash[2]}` : partsDash[2];
+        if (mIdx >= 0) return `${yyyy}-${String(mIdx + 1).padStart(2, '0')}-${dd}`;
+      }
+
+      return '2026-12-01';
+    }
+
+    function formatISOToTabDate(isoStr, tabKey) {
+      const [yyyy, mm, dd] = isoStr.split('-');
+      const mIdx = parseInt(mm, 10) - 1;
+      if (tabKey === 'induk') {
+        return `${dd}-${BULAN_SHORT[mIdx]}-${yyyy.slice(-2)}`;
+      }
+      return `${dd} ${BULAN_LONG[mIdx]} ${yyyy}`;
+    }
+
+    function triggerCalendarPicker() {
+      const dateInput = document.getElementById('fieldTanggal');
+      if (typeof dateInput.showPicker === 'function') {
+        dateInput.showPicker();
+      } else {
+        dateInput.focus();
+        dateInput.click();
+      }
+    }
+
+    // ==================== CRUD MODAL ACTIONS ====================
+    function openDataModal(editIdx = -1) {
+      if (currentUser?.role === 'demo') {
+        showToast('Mode Demo: Tidak diizinkan menambah atau mengubah data.', 'warning');
+        return;
+      }
+
+      document.getElementById('editRowIndex').value = editIdx;
+      const isInduk = currentTab === 'induk';
+      document.getElementById('damriFieldsGroup').classList.toggle('hidden', isInduk);
+      document.getElementById('indukFieldsGroup').classList.toggle('hidden', !isInduk);
+
+      if (editIdx >= 0) {
+        const row = dbData[currentTab][editIdx];
+        document.getElementById('modalTitle').textContent = 'Edit Data Produksi Harian';
+        document.getElementById('fieldTanggal').value = parseIndonesianDateToISO(row[0]);
+
+        if (isInduk) {
+          document.getElementById('indukAkapArrBus').value = row[1];
+          document.getElementById('indukAkapArrPnp').value = row[2];
+          document.getElementById('indukAkapDepBus').value = row[3];
+          document.getElementById('indukAkapDepPnp').value = row[4];
+          document.getElementById('indukAkdpArrBus').value = row[5];
+          document.getElementById('indukAkdpArrPnp').value = row[6];
+          document.getElementById('indukAkdpDepBus').value = row[7];
+          document.getElementById('indukAkdpDepPnp').value = row[8];
+        } else {
+          document.getElementById('fieldArrBus').value = row[1];
+          document.getElementById('fieldArrPnp').value = row[2];
+          document.getElementById('fieldDepBus').value = row[3];
+          document.getElementById('fieldDepPnp').value = row[4];
+          document.getElementById('fieldKet').value = row[5] || '';
+        }
+      } else {
+        document.getElementById('modalTitle').textContent = 'Tambah Data Produksi Harian';
+        document.getElementById('fieldTanggal').value = '2026-12-01';
+        ['fieldArrBus','fieldArrPnp','fieldDepBus','fieldDepPnp',
+         'indukAkapArrBus','indukAkapArrPnp','indukAkapDepBus','indukAkapDepPnp',
+         'indukAkdpArrBus','indukAkdpArrPnp','indukAkdpDepBus','indukAkdpDepPnp'].forEach(id => {
+          document.getElementById(id).value = 0;
+        });
+        document.getElementById('fieldKet').value = '';
+      }
+
+      document.getElementById('dataModal').classList.remove('hidden');
+    }
+
+    function closeDataModal() {
+      document.getElementById('dataModal').classList.add('hidden');
+    }
+
+    async function saveProductionData(e) {
+      e.preventDefault();
+      if (currentUser?.role === 'demo') return;
+
+      const editIdx = parseInt(document.getElementById('editRowIndex').value, 10);
+      const isoDate = document.getElementById('fieldTanggal').value;
+      const formattedDate = formatISOToTabDate(isoDate, currentTab);
+
+      let rowData = [];
+      if (currentTab === 'induk') {
+        rowData = [
+          formattedDate,
+          Number(document.getElementById('indukAkapArrBus').value || 0),
+          Number(document.getElementById('indukAkapArrPnp').value || 0),
+          Number(document.getElementById('indukAkapDepBus').value || 0),
+          Number(document.getElementById('indukAkapDepPnp').value || 0),
+          Number(document.getElementById('indukAkdpArrBus').value || 0),
+          Number(document.getElementById('indukAkdpArrPnp').value || 0),
+          Number(document.getElementById('indukAkdpDepBus').value || 0),
+          Number(document.getElementById('indukAkdpDepPnp').value || 0)
+        ];
+      } else {
+        rowData = [
+          formattedDate,
+          Number(document.getElementById('fieldArrBus').value || 0),
+          Number(document.getElementById('fieldArrPnp').value || 0),
+          Number(document.getElementById('fieldDepBus').value || 0),
+          Number(document.getElementById('fieldDepPnp').value || 0),
+          document.getElementById('fieldKet').value.trim()
+        ];
+      }
+
+      if (editIdx >= 0) {
+        dbData[currentTab][editIdx] = rowData;
+      } else {
+        dbData[currentTab].push(rowData);
+      }
+
+      closeDataModal();
+      renderDashboardContent();
+      showToast('Data berhasil disimpan!', 'success');
+
+      const sheetMap = { soetta: 'DAMRI_SOETTA', lampung: 'DAMRI_LAMPUNG', induk: 'TERMINAL_INDUK' };
+      await callAppsScript({
+        action: 'saveRow',
+        role: currentUser.role,
+        sheet: sheetMap[currentTab],
+        rowIndex: editIdx,
+        rowData
+      });
+    }
+
+    async function deleteRowData(idx) {
+      if (currentUser?.role === 'demo') {
+        showToast('Mode Demo: Tidak diizinkan menghapus data.', 'warning');
+        return;
+      }
+      if (!confirm('Hapus baris data ini dari laporan?')) return;
+
+      dbData[currentTab].splice(idx, 1);
+      renderDashboardContent();
+      showToast('Baris data dihapus.', 'info');
+
+      const sheetMap = { soetta: 'DAMRI_SOETTA', lampung: 'DAMRI_LAMPUNG', induk: 'TERMINAL_INDUK' };
+      await callAppsScript({
+        action: 'deleteRow',
+        role: currentUser.role,
+        sheet: sheetMap[currentTab],
+        rowIndex: idx
+      });
+    }
+
+    // ==================== EXPORT PDF ====================
+    function exportToPDF() {
+      if (currentUser?.role === 'demo') {
+        showToast('Mode Demo: Fitur Download PDF dikunci.', 'warning');
+        return;
+      }
+      showToast('Menyiapkan dokumen PDF...', 'info');
+      const element = document.getElementById('printableReportArea');
+      const filenameMap = {
+        soetta: 'Laporan_DAMRI_Basoetta_Bekasi.pdf',
+        lampung: 'Laporan_DAMRI_Lampung_Bekasi.pdf',
+        induk: 'Laporan_Terminal_Induk_Bekasi.pdf'
+      };
+      html2pdf().set({
+        margin: 8,
+        filename: filenameMap[currentTab],
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+      }).from(element).save();
     }
   </script>
 </body>
