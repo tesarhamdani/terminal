@@ -451,7 +451,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 class="text-sm font-extrabold text-slate-900">Grafik Penumpang Harian (Kedatangan vs Keberangkatan)</h3>
-            <p class="text-[11px] text-slate-500">Sentuh atau klik batang grafik untuk melihat rincian harian sesuai input data</p>
+            <p class="text-[11px] text-slate-500">Sentuh atau klik batang grafik untuk melihat rincian harian sesuai periode yang dipilih</p>
           </div>
           <div class="flex items-center gap-4 text-xs font-bold">
             <span class="flex items-center gap-1.5"><span id="legendArrDot" class="w-3 h-3 rounded-sm bg-[#0A1E46]"></span> Kedatangan Penumpang</span>
@@ -466,24 +466,63 @@
         </div>
       </div>
 
-      <!-- Data Table -->
+      <!-- Data Table with Period Selector (Month & Year) + Search -->
       <div id="tableCardSection" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
           <div>
             <h3 id="tableHeaderTitle" class="text-sm sm:text-base font-extrabold text-slate-900">Tabel Rekapitulasi Harian</h3>
-            <p id="tableRecordCount" class="text-xs text-slate-600 font-medium mt-0.5">Menampilkan seluruh data produksi di bulan dan tahunnya</p>
+            <p id="tableRecordCount" class="text-xs text-slate-600 font-medium mt-0.5">Menampilkan seluruh data produksi</p>
           </div>
-          <div class="relative w-full sm:w-80">
-            <input type="text" id="searchInput" oninput="renderTable()"
-                   placeholder="Cari tanggal, keterangan, atau angka..."
-                   class="w-full pl-9 pr-8 py-2.5 text-xs font-medium bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800 focus:bg-white transition" />
-            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-            </svg>
-            <button type="button" id="btnClearSearch" onclick="clearSearchInput()" title="Hapus pencarian"
-                    class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-700 text-sm font-bold leading-none px-1 py-0.5">
-              &times;
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Filter Bulan -->
+            <div class="relative">
+              <select id="filterMonthSelect" onchange="onPeriodFilterChange()" aria-label="Pilih Bulan"
+                      class="px-3 py-2.5 text-xs font-bold text-slate-800 bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800 focus:bg-white cursor-pointer">
+                <option value="all">Semua Bulan</option>
+                <option value="0">Januari</option>
+                <option value="1">Februari</option>
+                <option value="2">Maret</option>
+                <option value="3">April</option>
+                <option value="4">Mei</option>
+                <option value="5">Juni</option>
+                <option value="6">Juli</option>
+                <option value="7">Agustus</option>
+                <option value="8">September</option>
+                <option value="9">Oktober</option>
+                <option value="10">November</option>
+                <option value="11">Desember</option>
+              </select>
+            </div>
+
+            <!-- Filter Tahun -->
+            <div class="relative">
+              <select id="filterYearSelect" onchange="onPeriodFilterChange()" aria-label="Pilih Tahun"
+                      class="px-3 py-2.5 text-xs font-bold text-slate-800 bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800 focus:bg-white cursor-pointer">
+                <option value="all">Semua Tahun</option>
+                <option value="2026">2026</option>
+              </select>
+            </div>
+
+            <!-- Tombol Reset Periode (muncul saat filter aktif) -->
+            <button type="button" id="btnResetPeriod" onclick="resetPeriodFilter()"
+                    class="hidden px-3 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-xs font-bold transition">
+              Tampilkan Semua
             </button>
+
+            <!-- Kolom Pencarian -->
+            <div class="relative flex-1 sm:flex-initial sm:w-72 min-w-[210px]">
+              <input type="text" id="searchInput" oninput="renderTable()"
+                     placeholder="Cari tanggal, keterangan, atau angka..."
+                     class="w-full pl-9 pr-8 py-2.5 text-xs font-medium bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800 focus:bg-white transition" />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+              <button type="button" id="btnClearSearch" onclick="clearSearchInput()" title="Hapus pencarian"
+                      class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-700 text-sm font-bold leading-none px-1 py-0.5">
+                &times;
+              </button>
+            </div>
           </div>
         </div>
 
@@ -686,7 +725,7 @@
 
   <script>
     // ==================== KONFIGURASI BACKEND SPREADSHEET ====================
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzBu-vaCs5tCBkTp5pLVj0bu4b6_8SKoiHppKcSByoMrEpDggynodXVJwroAL_3xL07/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx_XS6Co6lQApIU9G4ZRRMIubcM9w5ObBUmkVblOCbOZQ8Sf5bpID-EercrZFYlpd39/exec';
 
     let currentUser = null;
     let currentTab = 'soetta';
@@ -958,13 +997,90 @@
         if (soetta && soetta.length) dbData.soetta = soetta;
         if (lampung && lampung.length) dbData.lampung = lampung;
         if (induk && induk.length) dbData.induk = induk;
+        populateYearDropdown();
         renderDashboardContent();
       }
+    }
+
+    // ==================== PERIOD FILTER (BULAN & TAHUN) ====================
+    function populateYearDropdown() {
+      const yearSelect = document.getElementById('filterYearSelect');
+      const prevVal = yearSelect.value;
+      const yearsSet = new Set(['2026']);
+
+      Object.values(dbData).forEach(list => {
+        list.forEach(r => {
+          const iso = parseIndonesianDateToISO(String(r[0] || ''));
+          const yyyy = iso.slice(0, 4);
+          if (/^\d{4}$/.test(yyyy)) yearsSet.add(yyyy);
+        });
+      });
+
+      const sortedYears = Array.from(yearsSet).sort();
+      yearSelect.innerHTML = `<option value="all">Semua Tahun</option>` +
+        sortedYears.map(y => `<option value="${y}">${y}</option>`).join('');
+
+      if (prevVal === 'all' || yearsSet.has(prevVal)) {
+        yearSelect.value = prevVal;
+      } else {
+        yearSelect.value = 'all';
+      }
+    }
+
+    function getFilteredPeriodEntries() {
+      const rows = dbData[currentTab] || [];
+      const selectedMonth = document.getElementById('filterMonthSelect').value;
+      const selectedYear = document.getElementById('filterYearSelect').value;
+
+      const entries = [];
+      rows.forEach((row, originalIdx) => {
+        const iso = parseIndonesianDateToISO(String(row[0] || ''));
+        const [yyyy, mm] = iso.split('-');
+        const mIdx = parseInt(mm, 10) - 1;
+
+        const matchMonth = selectedMonth === 'all' || String(mIdx) === selectedMonth;
+        const matchYear = selectedYear === 'all' || yyyy === selectedYear;
+
+        if (matchMonth && matchYear) {
+          entries.push({ row, originalIdx });
+        }
+      });
+
+      return entries;
+    }
+
+    function getSelectedPeriodLabel() {
+      const selectedMonth = document.getElementById('filterMonthSelect').value;
+      const selectedYear = document.getElementById('filterYearSelect').value;
+
+      const mName = selectedMonth !== 'all' ? BULAN_LONG[parseInt(selectedMonth, 10)] : '';
+      const yName = selectedYear !== 'all' ? selectedYear : '';
+
+      if (mName && yName) return `bulan ${mName} ${yName}`;
+      if (mName && !yName) return `bulan ${mName} (semua tahun)`;
+      if (!mName && yName) return `tahun ${yName}`;
+      return '';
+    }
+
+    function onPeriodFilterChange() {
+      const selectedMonth = document.getElementById('filterMonthSelect').value;
+      const selectedYear = document.getElementById('filterYearSelect').value;
+      const isFiltered = selectedMonth !== 'all' || selectedYear !== 'all';
+      document.getElementById('btnResetPeriod').classList.toggle('hidden', !isFiltered);
+      renderDashboardContent();
+    }
+
+    function resetPeriodFilter() {
+      document.getElementById('filterMonthSelect').value = 'all';
+      document.getElementById('filterYearSelect').value = 'all';
+      document.getElementById('btnResetPeriod').classList.add('hidden');
+      renderDashboardContent();
     }
 
     // ==================== TAB NAVIGATION & CONTRASTING COLORS ====================
     function selectTerminalTab(tabKey) {
       currentTab = tabKey;
+      populateYearDropdown();
 
       const meta = {
         soetta: {
@@ -1014,25 +1130,25 @@
     }
 
     function renderDashboardContent() {
-      renderKPIs();
-      renderChart();
-      renderTable();
+      const periodEntries = getFilteredPeriodEntries();
+      renderKPIs(periodEntries);
+      renderChart(periodEntries);
+      renderTable(periodEntries);
     }
 
     // ==================== KPI & CHART ====================
-    function renderKPIs() {
-      const rows = dbData[currentTab];
+    function renderKPIs(periodEntries) {
       let totArrBus = 0, totArrPnp = 0, totDepBus = 0, totDepPnp = 0;
 
       if (currentTab === 'induk') {
-        rows.forEach(r => {
+        periodEntries.forEach(({ row: r }) => {
           totArrBus += Number(r[1] || 0) + Number(r[5] || 0);
           totArrPnp += Number(r[2] || 0) + Number(r[6] || 0);
           totDepBus += Number(r[3] || 0) + Number(r[7] || 0);
           totDepPnp += Number(r[4] || 0) + Number(r[8] || 0);
         });
       } else {
-        rows.forEach(r => {
+        periodEntries.forEach(({ row: r }) => {
           totArrBus += Number(r[1] || 0);
           totArrPnp += Number(r[2] || 0);
           totDepBus += Number(r[3] || 0);
@@ -1056,14 +1172,13 @@
       `).join('');
     }
 
-    function renderChart() {
-      const rows = dbData[currentTab];
+    function renderChart(periodEntries) {
       const container = document.getElementById('dailyChartContainer');
       const statsStrip = document.getElementById('chartStatsStrip');
       const barColors = { soetta: '#0A1E46', lampung: '#059669', induk: '#EA580C' };
       const activeBarColor = barColors[currentTab];
 
-      const points = rows.map(r => {
+      const points = periodEntries.map(({ row: r }) => {
         const day = String(r[0]).slice(0, 2);
         const arr = currentTab === 'induk' ? Number(r[2] || 0) + Number(r[6] || 0) : Number(r[2] || 0);
         const dep = currentTab === 'induk' ? Number(r[4] || 0) + Number(r[8] || 0) : Number(r[4] || 0);
@@ -1074,8 +1189,8 @@
       const arrVals = points.map(p => p.arr);
       const depVals = points.map(p => p.dep);
 
-      const avgArr = Math.round(arrVals.reduce((a, b) => a + b, 0) / count);
-      const avgDep = Math.round(depVals.reduce((a, b) => a + b, 0) / count);
+      const avgArr = points.length ? Math.round(arrVals.reduce((a, b) => a + b, 0) / count) : 0;
+      const avgDep = points.length ? Math.round(depVals.reduce((a, b) => a + b, 0) / count) : 0;
 
       const maxArr = arrVals.length ? Math.max(...arrVals) : 0;
       const maxDep = depVals.length ? Math.max(...depVals) : 0;
@@ -1112,6 +1227,11 @@
         </div>
       `;
 
+      if (!points.length) {
+        container.innerHTML = `<div class="w-full h-36 flex items-center justify-center text-xs font-semibold text-slate-400">Belum ada data grafik pada periode yang dipilih.</div>`;
+        return;
+      }
+
       const maxVal = Math.max(...points.map(p => Math.max(p.arr, p.dep)), 10);
 
       container.innerHTML = points.map(p => {
@@ -1131,22 +1251,6 @@
       }).join('');
     }
 
-    // ==================== PERIOD LABEL HELPER FOR TABLE SUBTITLE ====================
-    function getDatasetPeriodSummary(rows) {
-      if (!rows || !rows.length) return 'bulan dan tahunnya';
-      const periods = new Set();
-      rows.forEach(r => {
-        const iso = parseIndonesianDateToISO(String(r[0] || ''));
-        const [yyyy, mm] = iso.split('-');
-        const mIdx = parseInt(mm, 10) - 1;
-        if (mIdx >= 0 && mIdx < 12 && yyyy) {
-          periods.add(`${BULAN_LONG[mIdx]} ${yyyy}`);
-        }
-      });
-      const list = Array.from(periods);
-      return list.length ? list.join(', ') : 'bulan dan tahunnya';
-    }
-
     function clearSearchInput() {
       const inp = document.getElementById('searchInput');
       inp.value = '';
@@ -1155,13 +1259,12 @@
     }
 
     // ==================== SMART SEARCH (TANGGAL, KETERANGAN, ATAU ANGKA) ====================
-    function rowMatchesQuery(row, query, idx) {
+    function rowMatchesQuery(row, query, displayNumber) {
       if (!query) return true;
       const q = query.trim().toLowerCase();
       if (!q) return true;
 
-      // Bangun gabungan teks seluruh kolom: nomor baris, tanggal, keterangan, serta seluruh angka mentah & format ribuan
-      const tokens = [String(idx + 1)];
+      const tokens = [String(displayNumber)];
       row.forEach((cell, cellIdx) => {
         if (cell === null || cell === undefined) return;
         const raw = String(cell).trim();
@@ -1171,12 +1274,11 @@
         }
       });
 
-      const haystack = tokens.join(' | ');
-      return haystack.includes(q);
+      return tokens.join(' | ').includes(q);
     }
 
     // ==================== TABLE RENDERING ====================
-    function buildTableColumnsHTML(rows, query, includeActions) {
+    function buildTableColumnsHTML(periodEntries, query, includeActions) {
       const isDemo = currentUser?.role === 'demo';
       let matchedCount = 0;
 
@@ -1198,13 +1300,14 @@
         `;
 
         let sums = [0,0,0,0,0,0,0,0];
-        const tbodyRows = rows.map((r, idx) => {
-          if (!rowMatchesQuery(r, query, idx)) return '';
+        const tbodyRows = periodEntries.map(({ row: r, originalIdx }, listIdx) => {
+          const displayNo = listIdx + 1;
+          if (!rowMatchesQuery(r, query, displayNo)) return '';
           matchedCount++;
           for (let i = 0; i < 8; i++) sums[i] += Number(r[i + 1] || 0);
           return `
             <tr class="hover:bg-slate-50">
-              <td class="px-3 py-2.5 text-center font-semibold text-slate-500">${idx + 1}</td>
+              <td class="px-3 py-2.5 text-center font-semibold text-slate-500">${displayNo}</td>
               <td class="px-3 py-2.5 font-bold text-slate-900 whitespace-nowrap">${r[0]}</td>
               <td class="px-3 py-2.5 text-right">${Number(r[1] || 0).toLocaleString('id-ID')}</td>
               <td class="px-3 py-2.5 text-right font-semibold text-blue-900">${Number(r[2] || 0).toLocaleString('id-ID')}</td>
@@ -1214,7 +1317,7 @@
               <td class="px-3 py-2.5 text-right font-semibold text-blue-900">${Number(r[6] || 0).toLocaleString('id-ID')}</td>
               <td class="px-3 py-2.5 text-right">${Number(r[7] || 0).toLocaleString('id-ID')}</td>
               <td class="px-3 py-2.5 text-right font-semibold text-orange-700">${Number(r[8] || 0).toLocaleString('id-ID')}</td>
-              ${includeActions ? `<td class="px-3 py-2.5 text-center whitespace-nowrap">${actionButtonsHtml(idx, isDemo)}</td>` : ''}
+              ${includeActions ? `<td class="px-3 py-2.5 text-center whitespace-nowrap">${actionButtonsHtml(originalIdx, isDemo)}</td>` : ''}
             </tr>
           `;
         }).join('');
@@ -1222,7 +1325,7 @@
         const tbody = matchedCount > 0 ? tbodyRows : `
           <tr>
             <td colspan="${includeActions ? '11' : '10'}" class="px-4 py-8 text-center text-xs font-semibold text-slate-500">
-              Tidak ditemukan data tanggal, keterangan, atau angka yang cocok dengan pencarian "<span class="font-bold text-slate-800">${query}</span>".
+              Tidak ada data produksi yang sesuai dengan filter periode atau pencarian yang dipilih.
             </td>
           </tr>
         `;
@@ -1252,21 +1355,22 @@
       `;
 
       let s1 = 0, s2 = 0, s3 = 0, s4 = 0;
-      const tbodyRows = rows.map((r, idx) => {
-        if (!rowMatchesQuery(r, query, idx)) return '';
+      const tbodyRows = periodEntries.map(({ row: r, originalIdx }, listIdx) => {
+        const displayNo = listIdx + 1;
+        if (!rowMatchesQuery(r, query, displayNo)) return '';
         matchedCount++;
         s1 += Number(r[1] || 0); s2 += Number(r[2] || 0);
         s3 += Number(r[3] || 0); s4 += Number(r[4] || 0);
         return `
           <tr class="hover:bg-slate-50">
-            <td class="px-4 py-2.5 text-center font-semibold text-slate-500">${idx + 1}</td>
+            <td class="px-4 py-2.5 text-center font-semibold text-slate-500">${displayNo}</td>
             <td class="px-4 py-2.5 font-bold text-slate-900 whitespace-nowrap">${r[0]}</td>
             <td class="px-4 py-2.5 text-right">${Number(r[1] || 0).toLocaleString('id-ID')}</td>
             <td class="px-4 py-2.5 text-right font-bold text-blue-900">${Number(r[2] || 0).toLocaleString('id-ID')}</td>
             <td class="px-4 py-2.5 text-right">${Number(r[3] || 0).toLocaleString('id-ID')}</td>
             <td class="px-4 py-2.5 text-right font-bold text-amber-700">${Number(r[4] || 0).toLocaleString('id-ID')}</td>
             <td class="px-4 py-2.5 text-slate-500">${r[5] || '-'}</td>
-            ${includeActions ? `<td class="px-4 py-2.5 text-center whitespace-nowrap">${actionButtonsHtml(idx, isDemo)}</td>` : ''}
+            ${includeActions ? `<td class="px-4 py-2.5 text-center whitespace-nowrap">${actionButtonsHtml(originalIdx, isDemo)}</td>` : ''}
           </tr>
         `;
       }).join('');
@@ -1274,7 +1378,7 @@
       const tbody = matchedCount > 0 ? tbodyRows : `
         <tr>
           <td colspan="${includeActions ? '8' : '7'}" class="px-4 py-8 text-center text-xs font-semibold text-slate-500">
-            Tidak ditemukan data tanggal, keterangan, atau angka yang cocok dengan pencarian "<span class="font-bold text-slate-800">${query}</span>".
+            Tidak ada data produksi yang sesuai dengan filter periode atau pencarian yang dipilih.
           </td>
         </tr>
       `;
@@ -1293,22 +1397,23 @@
       return { thead, tbody, tfoot, matchedCount };
     }
 
-    function renderTable() {
+    function renderTable(passedPeriodEntries) {
       const searchEl = document.getElementById('searchInput');
       const clearBtn = document.getElementById('btnClearSearch');
       const q = searchEl.value;
       clearBtn.classList.toggle('hidden', !q.trim());
 
-      const rows = dbData[currentTab];
-      const periodText = getDatasetPeriodSummary(rows);
-      const built = buildTableColumnsHTML(rows, q, true);
+      const periodEntries = passedPeriodEntries || getFilteredPeriodEntries();
+      const periodLabel = getSelectedPeriodLabel();
+      const built = buildTableColumnsHTML(periodEntries, q, true);
 
+      const scopeText = periodLabel ? ` ${periodLabel}` : '';
       if (q.trim()) {
         document.getElementById('tableRecordCount').textContent =
-          `Menampilkan ${built.matchedCount} dari seluruh ${rows.length} data produksi di bulan ${periodText}`;
+          `Menampilkan ${built.matchedCount} dari ${periodEntries.length} data produksi${scopeText}`;
       } else {
         document.getElementById('tableRecordCount').textContent =
-          `Menampilkan seluruh data produksi di bulan ${periodText} (${rows.length} hari)`;
+          `Menampilkan seluruh data produksi${scopeText} (${periodEntries.length} hari)`;
       }
 
       document.getElementById('tableHead').innerHTML = built.thead;
@@ -1316,14 +1421,14 @@
       document.getElementById('tableFoot').innerHTML = built.tfoot;
     }
 
-    function actionButtonsHtml(idx, isDemo) {
+    function actionButtonsHtml(originalIdx, isDemo) {
       if (isDemo) {
         return `<span class="px-2 py-1 rounded bg-slate-100 text-slate-400 text-[10px] font-bold">Terkunci</span>`;
       }
       return `
         <div class="inline-flex items-center gap-1">
-          <button type="button" onclick="openDataModal(${idx})" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[11px]">Edit</button>
-          <button type="button" onclick="deleteRowData(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-[11px]">Hapus</button>
+          <button type="button" onclick="openDataModal(${originalIdx})" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[11px]">Edit</button>
+          <button type="button" onclick="deleteRowData(${originalIdx})" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-[11px]">Hapus</button>
         </div>
       `;
     }
@@ -1420,7 +1525,12 @@
         }
       } else {
         document.getElementById('modalTitle').textContent = getAddModalTitleByTab(currentTab);
-        document.getElementById('fieldTanggal').value = '2026-11-01';
+        const selM = document.getElementById('filterMonthSelect').value;
+        const selY = document.getElementById('filterYearSelect').value;
+        const defY = selY !== 'all' ? selY : '2026';
+        const defM = selM !== 'all' ? String(parseInt(selM, 10) + 1).padStart(2, '0') : '11';
+        document.getElementById('fieldTanggal').value = `${defY}-${defM}-01`;
+
         ['fieldArrBus','fieldArrPnp','fieldDepBus','fieldDepPnp',
          'indukAkapArrBus','indukAkapArrPnp','indukAkapDepBus','indukAkapDepPnp',
          'indukAkdpArrBus','indukAkdpArrPnp','indukAkdpDepBus','indukAkdpDepPnp'].forEach(id => {
@@ -1474,6 +1584,7 @@
         dbData[currentTab].push(rowData);
       }
 
+      populateYearDropdown();
       closeDataModal();
       renderDashboardContent();
 
@@ -1501,6 +1612,7 @@
       if (!confirm('Hapus baris data ini dari laporan?')) return;
 
       dbData[currentTab].splice(idx, 1);
+      populateYearDropdown();
       renderDashboardContent();
 
       const sheetMap = { soetta: 'DAMRI_SOETTA', lampung: 'DAMRI_LAMPUNG', induk: 'TERMINAL_INDUK' };
@@ -1563,6 +1675,12 @@
         showToast('Mode Demo: Fitur Cetak PDF dikunci.', 'warning');
         return;
       }
+
+      const selM = document.getElementById('filterMonthSelect').value;
+      const selY = document.getElementById('filterYearSelect').value;
+      if (selM !== 'all') document.getElementById('pdfMonthSelect').value = selM;
+      if (selY !== 'all') document.getElementById('pdfYearInput').value = selY;
+
       document.getElementById('pdfMonthSelect').onchange = updatePdfTitlePreview;
       document.getElementById('pdfYearInput').oninput = updatePdfTitlePreview;
       updatePdfTitlePreview();
@@ -1601,7 +1719,19 @@
       e.preventDefault();
       if (currentUser?.role === 'demo') return;
 
-      const rows = dbData[currentTab] || [];
+      const mIdx = parseInt(document.getElementById('pdfMonthSelect').value, 10);
+      const year = parseInt(document.getElementById('pdfYearInput').value, 10) || 2026;
+      const paperSize = document.getElementById('pdfPaperSize').value;
+      const info = buildOfficialPdfLines(currentTab, mIdx, year);
+
+      const allRows = dbData[currentTab] || [];
+      const filteredRows = allRows.filter(r => {
+        const iso = parseIndonesianDateToISO(String(r[0] || ''));
+        const [yyyy, mm] = iso.split('-');
+        return yyyy === String(year) && (parseInt(mm, 10) - 1) === mIdx;
+      });
+      const rows = filteredRows.length ? filteredRows : allRows;
+
       if (!rows.length) {
         showToast('Tidak ada data untuk dicetak ke PDF.', 'warning');
         return;
@@ -1611,11 +1741,6 @@
         showToast('Pustaka PDF belum siap. Periksa koneksi internet Anda.', 'error');
         return;
       }
-
-      const mIdx = parseInt(document.getElementById('pdfMonthSelect').value, 10);
-      const year = parseInt(document.getElementById('pdfYearInput').value, 10) || 2026;
-      const paperSize = document.getElementById('pdfPaperSize').value;
-      const info = buildOfficialPdfLines(currentTab, mIdx, year);
 
       closePdfOptionsModal();
       showToast('Sedang mengunduh PDF...', 'info');
