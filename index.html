@@ -504,7 +504,7 @@
               </select>
             </div>
 
-            <!-- Tombol Reset Periode (muncul saat filter aktif) -->
+            <!-- Tombol Reset Periode -->
             <button type="button" id="btnResetPeriod" onclick="resetPeriodFilter()"
                     class="hidden px-3 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-xs font-bold transition">
               Tampilkan Semua
@@ -725,11 +725,46 @@
 
   <script>
     // ==================== KONFIGURASI BACKEND SPREADSHEET ====================
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzqn_UxU1GqFMSbCkYNBdtOf9MZziDJS4q23PobFIDucMNsjzHHKStEd9Xm1wYKp1FZVQ/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwKRINnoD2-RRS24LFzQD-zSXxX_sgp1VWdRIGAOwOZ0lJNiAm2YALVk_S6mrF1_9Vc/exec';
+    const LOCAL_USERS_STORAGE_KEY = 'sipterminal_bekasi_local_users_v1';
 
     let currentUser = null;
     let currentTab = 'soetta';
     let splashTimer = null;
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function loadLocalUsers() {
+      const defaults = [
+        { nama: 'Administrator Dishub', username: 'admin', password: 'admin123', role: 'admin' }
+      ];
+      try {
+        const raw = localStorage.getItem(LOCAL_USERS_STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || !parsed.length) return defaults;
+        return parsed;
+      } catch (_) {
+        return defaults;
+      }
+    }
+
+    function saveLocalUsers(list) {
+      try {
+        localStorage.setItem(LOCAL_USERS_STORAGE_KEY, JSON.stringify(list));
+      } catch (_) {
+        // Abaikan jika storage penuh/diblokir
+      }
+    }
+
+    const localUsers = loadLocalUsers();
 
     // ==================== SPLASH AUTO-HIDE & PRELOAD ====================
     function dismissSplash() {
@@ -801,10 +836,6 @@
       ]
     };
 
-    const localUsers = [
-      { nama: 'Administrator Dishub', username: 'admin', password: 'admin123', role: 'admin' }
-    ];
-
     // ==================== HELPER API CALL ====================
     async function callAppsScript(payload) {
       const controller = new AbortController();
@@ -834,7 +865,7 @@
       };
       const el = document.createElement('div');
       el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs font-bold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
-      el.innerHTML = `<span>${msg}</span>`;
+      el.innerHTML = `<span>${escapeHtml(msg)}</span>`;
       container.appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0';
@@ -912,6 +943,10 @@
       btn.textContent = 'Daftarkan Akun Petugas';
 
       if (res && res.status === 'success') {
+        if (!localUsers.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+          localUsers.push({ nama, username, password, role: 'petugas' });
+          saveLocalUsers(localUsers);
+        }
         showToast('Akun berhasil didaftarkan ke Spreadsheet! Silakan masuk.', 'success');
         switchAuthTab('login');
         document.getElementById('loginUsername').value = username;
@@ -919,10 +954,11 @@
         return;
       }
 
-      if (localUsers.some(u => u.username === username)) {
+      if (localUsers.some(u => u.username.toLowerCase() === username.toLowerCase())) {
         showToast('Username sudah digunakan!', 'error');
       } else {
         localUsers.push({ nama, username, password, role: 'petugas' });
+        saveLocalUsers(localUsers);
         showToast('Akun tersimpan! Silakan login.', 'success');
         switchAuthTab('login');
         document.getElementById('loginUsername').value = username;
@@ -1018,7 +1054,7 @@
 
       const sortedYears = Array.from(yearsSet).sort();
       yearSelect.innerHTML = `<option value="all">Semua Tahun</option>` +
-        sortedYears.map(y => `<option value="${y}">${y}</option>`).join('');
+        sortedYears.map(y => `<option value="${escapeHtml(y)}">${escapeHtml(y)}</option>`).join('');
 
       if (prevVal === 'all' || yearsSet.has(prevVal)) {
         yearSelect.value = prevVal;
@@ -1182,7 +1218,7 @@
         const day = String(r[0]).slice(0, 2);
         const arr = currentTab === 'induk' ? Number(r[2] || 0) + Number(r[6] || 0) : Number(r[2] || 0);
         const dep = currentTab === 'induk' ? Number(r[4] || 0) + Number(r[8] || 0) : Number(r[4] || 0);
-        return { label: r[0], day, arr, dep };
+        return { label: String(r[0]), day, arr, dep };
       });
 
       const count = points.length || 1;
@@ -1237,15 +1273,16 @@
       container.innerHTML = points.map(p => {
         const hArr = Math.max(Math.round((p.arr / maxVal) * 140), 4);
         const hDep = Math.max(Math.round((p.dep / maxVal) * 140), 4);
+        const safeToast = escapeHtml(`${p.label} — Kedatangan: ${p.arr} Penumpang, Keberangkatan: ${p.dep} Penumpang`);
         return `
           <div class="flex-1 flex flex-col items-center group relative cursor-pointer"
-               onclick="showToast('${p.label} — Kedatangan: ${p.arr} Penumpang, Keberangkatan: ${p.dep} Penumpang', 'info')"
-               title="${p.label} | Kedatangan: ${p.arr} Penumpang, Keberangkatan: ${p.dep} Penumpang">
+               onclick="showToast('${safeToast}', 'info')"
+               title="${escapeHtml(p.label)} | Kedatangan: ${p.arr} Penumpang, Keberangkatan: ${p.dep} Penumpang">
             <div class="w-full flex items-end justify-center gap-0.5 h-36">
               <div style="height:${hArr}px; background-color:${activeBarColor}" class="w-2.5 rounded-t transition-all group-hover:opacity-80"></div>
               <div style="height:${hDep}px" class="w-2.5 bg-amber-500 rounded-t transition-all group-hover:opacity-80"></div>
             </div>
-            <span class="text-[10px] font-bold text-slate-500 mt-1.5">${p.day}</span>
+            <span class="text-[10px] font-bold text-slate-500 mt-1.5">${escapeHtml(p.day)}</span>
           </div>
         `;
       }).join('');
@@ -1308,7 +1345,7 @@
           return `
             <tr class="hover:bg-slate-50">
               <td class="px-3 py-2.5 text-center font-semibold text-slate-500">${displayNo}</td>
-              <td class="px-3 py-2.5 font-bold text-slate-900 whitespace-nowrap">${r[0]}</td>
+              <td class="px-3 py-2.5 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(r[0])}</td>
               <td class="px-3 py-2.5 text-right">${Number(r[1] || 0).toLocaleString('id-ID')}</td>
               <td class="px-3 py-2.5 text-right font-semibold text-blue-900">${Number(r[2] || 0).toLocaleString('id-ID')}</td>
               <td class="px-3 py-2.5 text-right">${Number(r[3] || 0).toLocaleString('id-ID')}</td>
@@ -1364,12 +1401,12 @@
         return `
           <tr class="hover:bg-slate-50">
             <td class="px-4 py-2.5 text-center font-semibold text-slate-500">${displayNo}</td>
-            <td class="px-4 py-2.5 font-bold text-slate-900 whitespace-nowrap">${r[0]}</td>
+            <td class="px-4 py-2.5 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(r[0])}</td>
             <td class="px-4 py-2.5 text-right">${Number(r[1] || 0).toLocaleString('id-ID')}</td>
             <td class="px-4 py-2.5 text-right font-bold text-blue-900">${Number(r[2] || 0).toLocaleString('id-ID')}</td>
             <td class="px-4 py-2.5 text-right">${Number(r[3] || 0).toLocaleString('id-ID')}</td>
             <td class="px-4 py-2.5 text-right font-bold text-amber-700">${Number(r[4] || 0).toLocaleString('id-ID')}</td>
-            <td class="px-4 py-2.5 text-slate-500">${r[5] || '-'}</td>
+            <td class="px-4 py-2.5 text-slate-500">${escapeHtml(r[5] || '-')}</td>
             ${includeActions ? `<td class="px-4 py-2.5 text-center whitespace-nowrap">${actionButtonsHtml(originalIdx, isDemo)}</td>` : ''}
           </tr>
         `;
@@ -1403,7 +1440,7 @@
       const q = searchEl.value;
       clearBtn.classList.toggle('hidden', !q.trim());
 
-      const periodEntries = passedPeriodEntries || getFilteredPeriodEntries();
+      const periodEntries = Array.isArray(passedPeriodEntries) ? passedPeriodEntries : getFilteredPeriodEntries();
       const periodLabel = getSelectedPeriodLabel();
       const built = buildTableColumnsHTML(periodEntries, q, true);
 
@@ -1667,7 +1704,8 @@
       const mIdx = parseInt(document.getElementById('pdfMonthSelect').value, 10);
       const year = parseInt(document.getElementById('pdfYearInput').value, 10) || 2026;
       const info = buildOfficialPdfLines(currentTab, mIdx, year);
-      document.getElementById('pdfTitlePreview').innerHTML = `${info.line1}<br>${info.line2}<br>${info.line3}`;
+      document.getElementById('pdfTitlePreview').innerHTML =
+        `${escapeHtml(info.line1)}<br>${escapeHtml(info.line2)}<br>${escapeHtml(info.line3)}`;
     }
 
     function openPdfOptionsModal() {
@@ -1725,15 +1763,14 @@
       const info = buildOfficialPdfLines(currentTab, mIdx, year);
 
       const allRows = dbData[currentTab] || [];
-      const filteredRows = allRows.filter(r => {
+      const rows = allRows.filter(r => {
         const iso = parseIndonesianDateToISO(String(r[0] || ''));
         const [yyyy, mm] = iso.split('-');
         return yyyy === String(year) && (parseInt(mm, 10) - 1) === mIdx;
       });
-      const rows = filteredRows.length ? filteredRows : allRows;
 
       if (!rows.length) {
-        showToast('Tidak ada data untuk dicetak ke PDF.', 'warning');
+        showToast(`Tidak ada data produksi untuk ${BULAN_LONG[mIdx]} ${year}.`, 'warning');
         return;
       }
 
