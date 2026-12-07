@@ -13,32 +13,43 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { font-family: 'Plus Jakarta Sans', sans-serif; box-sizing: border-box; }
-    body { background-color: #f1f5f9; color: #0f172a; margin: 0; overflow-x: hidden; }
+    body { background-color: #eef2f6; color: #0f172a; margin: 0; overflow-x: hidden; }
 
-    /* Dynamic Login Background */
+    /* Elegant Dynamic Login Background */
     .login-bg {
-      background: radial-gradient(circle at 15% 15%, #1e3a8a 0%, #0a1938 45%, #040b1a 100%);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.45) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(245, 158, 11, 0.28) 0%, transparent 45%),
+        linear-gradient(135deg, #06132c 0%, #0b2354 52%, #050d1f 100%);
       position: relative;
       overflow: hidden;
     }
     .login-grid {
-      background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 32px 32px;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
     }
     .aurora-orb-1 {
-      position: absolute; width: 420px; height: 420px; border-radius: 9999px;
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.35) 0%, transparent 70%);
-      top: -120px; left: -100px; filter: blur(40px); animation: floatOrb 9s ease-in-out infinite alternate;
+      position: absolute; width: 460px; height: 460px; border-radius: 9999px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.35) 0%, transparent 70%);
+      top: -140px; left: -120px; filter: blur(48px); animation: floatOrb 10s ease-in-out infinite alternate;
     }
     .aurora-orb-2 {
-      position: absolute; width: 380px; height: 380px; border-radius: 9999px;
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, transparent 70%);
-      bottom: -100px; right: -80px; filter: blur(45px); animation: floatOrb 11s ease-in-out infinite alternate-reverse;
+      position: absolute; width: 420px; height: 420px; border-radius: 9999px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.24) 0%, transparent 70%);
+      bottom: -130px; right: -100px; filter: blur(50px); animation: floatOrb 12s ease-in-out infinite alternate-reverse;
     }
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(30px, 25px) scale(1.08); }
+      100% { transform: translate(28px, 22px) scale(1.07); }
+    }
+
+    .login-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 25px 60px -12px rgba(2, 6, 23, 0.65), 0 0 0 1px rgba(251, 191, 36, 0.35);
     }
 
     /* Full-bleed Logo without white border */
@@ -61,7 +72,7 @@
       position: absolute;
       top: 0; left: -100%;
       width: 60%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.48), transparent);
       animation: shimmerMove 2.8s infinite;
     }
     @keyframes shimmerMove {
@@ -79,34 +90,37 @@
       cursor: pointer;
     }
 
-    /* PDF Export Container Formatting (Anti-Cut Off for A4 & F4 Landscape) */
-    .pdf-export-mode {
-      width: 1120px !important;
-      max-width: none !important;
-      background: #ffffff !important;
-      padding: 16px 20px !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-      border: none !important;
+    /* PDF Full-Table Anti-Cut-Off Mode */
+    .pdf-full-stage {
+      position: fixed;
+      top: 0;
+      left: -20000px;
+      width: 1240px;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 18px 22px;
+      z-index: -1;
     }
-    .pdf-export-mode .overflow-x-auto {
-      overflow: visible !important;
-    }
-    .pdf-export-mode table {
+    .pdf-full-stage table {
       width: 100% !important;
       table-layout: auto !important;
       border-collapse: collapse !important;
       font-size: 9.5px !important;
     }
-    .pdf-export-mode th,
-    .pdf-export-mode td {
+    .pdf-full-stage th,
+    .pdf-full-stage td {
       padding: 4px 5px !important;
-      border: 1px solid #cbd5e1 !important;
+      border: 1px solid #94a3b8 !important;
       white-space: nowrap !important;
     }
-    .pdf-export-mode tr {
-      break-inside: avoid;
-      page-break-inside: avoid;
+    .pdf-full-stage thead {
+      background: #0f172a !important;
+      color: #ffffff !important;
+    }
+    .pdf-full-stage tfoot {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+      font-weight: 800 !important;
     }
 
     /* Custom Scrollbar */
@@ -119,20 +133,20 @@
 <body class="antialiased">
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toastContainer" class="fixed top-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toastContainer" class="fixed top-4 right-4 left-4 sm:left-auto z-[9999] flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ==================== LOGIN & REGISTER VIEW ==================== -->
   <section id="authSection" class="login-bg login-grid min-h-screen flex items-center justify-center p-4">
     <div class="aurora-orb-1"></div>
     <div class="aurora-orb-2"></div>
 
-    <div class="relative z-10 w-full max-w-md bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-amber-300/40 overflow-hidden">
-      <div class="h-1.5 w-full bg-gradient-to-r from-blue-800 via-amber-400 to-blue-900"></div>
+    <div class="login-card relative z-10 w-full max-w-md rounded-3xl overflow-hidden">
+      <div class="h-1.5 w-full bg-gradient-to-r from-blue-800 via-amber-400 to-blue-950"></div>
 
       <div class="p-6 sm:p-8">
         <!-- Full-Bleed Logo Header -->
         <div class="flex flex-col items-center text-center mb-6">
-          <div class="w-24 h-24 rounded-2xl overflow-hidden shadow-xl ring-2 ring-amber-400/80 mb-3.5 bg-[#0a1e46]">
+          <div class="w-24 h-24 rounded-2xl overflow-hidden shadow-xl ring-2 ring-amber-400/90 mb-3.5 bg-[#0A1E46]">
             <img src="ic_launcher-playstore.png" alt="Logo Dishub Kota Bekasi" class="dishub-logo-full"
                  onerror="this.style.display='none'; document.getElementById('fallbackLoginLogo').style.display='block';" />
             <svg id="fallbackLoginLogo" style="display:none;" viewBox="0 0 200 200" class="w-full h-full">
@@ -143,15 +157,15 @@
               <polygon points="100,72 118,118 100,108 82,118" fill="#EAB308"/>
             </svg>
           </div>
-          <span class="px-3 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-blue-50 text-blue-900 border border-blue-200">
+          <span class="px-3.5 py-1 rounded-full text-[10px] font-extrabold tracking-widest uppercase bg-gradient-to-r from-blue-950 to-blue-800 text-amber-300 shadow-sm">
             Dinas Perhubungan Kota Bekasi
           </span>
-          <h1 class="text-2xl font-extrabold text-slate-900 mt-2 tracking-tight">SIPTerminal Bekasi</h1>
-          <p class="text-xs text-slate-500 mt-0.5">Sistem Informasi Produksi Angkutan Terminal</p>
+          <h1 class="text-2xl font-extrabold text-slate-900 mt-2.5 tracking-tight">SIPTerminal Bekasi</h1>
+          <p class="text-xs text-slate-500 mt-0.5 font-medium">Sistem Informasi Produksi Angkutan Terminal</p>
         </div>
 
         <!-- Sliding Pill Tabs -->
-        <div class="relative grid grid-cols-2 bg-slate-100 p-1 rounded-2xl mb-6 border border-slate-200/80">
+        <div class="relative grid grid-cols-2 bg-slate-100 p-1 rounded-2xl mb-6 border border-slate-200/90">
           <div id="authTabIndicator" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-[#0A1E46] rounded-xl shadow transition-transform duration-300"></div>
           <button type="button" onclick="switchAuthTab('login')" id="btnTabLogin"
                   class="relative z-10 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors">
@@ -174,7 +188,7 @@
                 </svg>
               </span>
               <input type="text" id="loginUsername" value="admin" required placeholder="Masukkan username"
-                     class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800 focus:bg-white transition" />
+                     class="w-full pl-10 pr-4 py-2.5 text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800 focus:bg-white transition" />
             </div>
           </div>
 
@@ -187,7 +201,7 @@
                 </svg>
               </span>
               <input type="password" id="loginPassword" value="admin123" required placeholder="Masukkan password"
-                     class="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800 focus:bg-white transition" />
+                     class="w-full pl-10 pr-10 py-2.5 text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800 focus:bg-white transition" />
               <button type="button" onclick="togglePasswordVisibility('loginPassword')"
                       class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-700">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -199,11 +213,11 @@
           </div>
 
           <div class="flex items-center justify-between text-xs text-slate-500 pt-0.5">
-            <span>Petugas: <strong class="text-slate-700">admin / admin123</strong></span>
+            <span>Petugas: <strong class="text-slate-800">admin / admin123</strong></span>
           </div>
 
           <button type="submit" id="btnLoginSubmit"
-                  class="w-full py-3 rounded-xl bg-[#0A1E46] hover:bg-blue-900 text-white font-bold text-sm shadow-lg shadow-blue-950/20 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+                  class="w-full py-3 rounded-xl bg-gradient-to-r from-[#0A1E46] to-blue-900 hover:from-blue-900 hover:to-blue-950 text-white font-bold text-sm shadow-lg shadow-blue-950/25 flex items-center justify-center gap-2 transition active:scale-[0.99]">
             <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
             </svg>
@@ -343,7 +357,7 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
               </svg>
-              <span>Download PDF</span>
+              <span>Cetak PDF</span>
             </button>
           </div>
         </div>
@@ -371,43 +385,35 @@
       <!-- KPI Summary Cards -->
       <div id="kpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
 
-      <!-- Daily Bar Chart Visualization -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+      <!-- Daily Bar Chart Visualization + Rata-rata, Tertinggi, Terendah -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 class="text-sm font-extrabold text-slate-900">Grafik Penumpang Harian (Kedatangan vs Keberangkatan)</h3>
-            <p class="text-[11px] text-slate-500">Sentuh atau arahkan kursor pada batang grafik untuk melihat rincian harian</p>
+            <p class="text-[11px] text-slate-500">Sentuh atau klik batang grafik untuk melihat rincian harian</p>
           </div>
           <div class="flex items-center gap-4 text-xs font-bold">
             <span class="flex items-center gap-1.5"><span id="legendArrDot" class="w-3 h-3 rounded-sm bg-[#0A1E46]"></span> Kedatangan Pnp</span>
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-500"></span> Keberangkatan Pnp</span>
           </div>
         </div>
+
+        <!-- Statistik Grafik: Rata-rata, Tertinggi, Terendah -->
+        <div id="chartStatsStrip" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+
         <div class="overflow-x-auto pb-2">
           <div id="dailyChartContainer" class="min-w-[680px] h-48 flex items-end gap-1.5 pt-6 px-2 border-b border-slate-200"></div>
         </div>
       </div>
 
-      <!-- Data Table Section (Printable PDF Area) -->
-      <div id="printableReportArea" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-        <!-- Dynamic Official Header (Visible during PDF Export) -->
-        <div id="pdfOfficialHeader" class="hidden border-b-2 border-slate-900 pb-3 mb-3">
-          <div class="flex items-center gap-3">
-            <img src="ic_launcher-playstore.png" alt="Logo Dishub" class="w-14 h-14 object-cover rounded-lg" onerror="this.style.display='none'" />
-            <div class="flex-1 text-center pr-12">
-              <p id="pdfLine1" class="text-xs font-extrabold uppercase tracking-wide text-slate-900"></p>
-              <p id="pdfLine2" class="text-xs font-extrabold uppercase tracking-wide text-slate-900 mt-0.5"></p>
-              <p id="pdfLine3" class="text-[11px] font-bold uppercase tracking-wide text-slate-700 mt-0.5"></p>
-            </div>
-          </div>
-        </div>
-
+      <!-- Data Table Section -->
+      <div id="tableCardSection" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
         <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 id="tableHeaderTitle" class="text-sm sm:text-base font-extrabold text-slate-900">Tabel Rekapitulasi Harian</h3>
             <p id="tableRecordCount" class="text-xs text-slate-500">Menampilkan 30 hari data operasional</p>
           </div>
-          <div class="relative w-full sm:w-64" data-html2canvas-ignore="true">
+          <div class="relative w-full sm:w-64">
             <input type="text" id="searchInput" oninput="renderTable()" placeholder="Cari tanggal atau keterangan..."
                    class="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800" />
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -426,6 +432,23 @@
       </div>
     </main>
   </section>
+
+  <!-- ==================== DEDICATED FULL-WIDTH PDF RENDER STAGE ==================== -->
+  <div id="pdfRenderStage" class="pdf-full-stage" aria-hidden="true">
+    <div class="border-b-2 border-slate-900 pb-2.5 mb-3 flex items-center gap-3">
+      <img src="ic_launcher-playstore.png" alt="Logo Dishub" class="w-12 h-12 object-cover rounded-lg" onerror="this.style.display='none'" />
+      <div class="flex-1 text-center pr-12">
+        <p id="pdfStageLine1" class="text-xs font-extrabold uppercase tracking-wide text-slate-900"></p>
+        <p id="pdfStageLine2" class="text-xs font-extrabold uppercase tracking-wide text-slate-900 mt-0.5"></p>
+        <p id="pdfStageLine3" class="text-[11px] font-bold uppercase tracking-wide text-slate-700 mt-0.5"></p>
+      </div>
+    </div>
+    <table class="w-full text-left border-collapse">
+      <thead id="pdfStageHead"></thead>
+      <tbody id="pdfStageBody"></tbody>
+      <tfoot id="pdfStageFoot"></tfoot>
+    </table>
+  </div>
 
   <!-- ==================== MODAL PENGATURAN CETAK PDF (BULAN, TAHUN, A4/F4) ==================== -->
   <div id="pdfOptionsModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -485,7 +508,7 @@
           </button>
           <button type="submit" id="btnConfirmPdf"
                   class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow">
-            Cetak & Unduh PDF
+            Cetak PDF
           </button>
         </div>
       </form>
@@ -498,7 +521,7 @@
       <div class="bg-[#0A1E46] px-6 py-4 flex items-center justify-between text-white">
         <div class="flex items-center gap-2.5">
           <img src="ic_launcher-playstore.png" alt="Logo" class="w-7 h-7 rounded-lg object-cover" onerror="this.style.display='none'" />
-          <h3 id="modalTitle" class="text-base font-extrabold">Tambah Data Produksi Harian</h3>
+          <h3 id="modalTitle" class="text-sm sm:text-base font-extrabold">Tambah Data DAMRI Basoetta (Terminal Kayuringin)</h3>
         </div>
         <button type="button" onclick="closeDataModal()" class="text-slate-300 hover:text-white text-xl leading-none">&times;</button>
       </div>
@@ -607,7 +630,7 @@
           </button>
           <button type="submit" id="btnSaveModal"
                   class="px-5 py-2.5 rounded-xl bg-[#0A1E46] hover:bg-blue-900 text-white text-xs font-bold shadow">
-            Simpan ke Database
+            Simpan
           </button>
         </div>
       </form>
@@ -705,7 +728,7 @@
         el.style.opacity = '0';
         el.style.transform = 'translateY(-8px)';
         setTimeout(() => el.remove(), 300);
-      }, 3200);
+      }, 3400);
     }
 
     // ==================== AUTH LOGIC ====================
@@ -908,7 +931,7 @@
       renderTable();
     }
 
-    // ==================== KPI & CHART ====================
+    // ==================== KPI & CHART (WITH RATA-RATA, TERTINGGI, TERENDAH) ====================
     function renderKPIs() {
       const rows = dbData[currentTab];
       let totArrBus = 0, totArrPnp = 0, totDepBus = 0, totDepPnp = 0;
@@ -948,6 +971,7 @@
     function renderChart() {
       const rows = dbData[currentTab];
       const container = document.getElementById('dailyChartContainer');
+      const statsStrip = document.getElementById('chartStatsStrip');
       const barColors = { soetta: '#0A1E46', lampung: '#059669', induk: '#EA580C' };
       const activeBarColor = barColors[currentTab];
 
@@ -955,8 +979,48 @@
         const day = String(r[0]).slice(0, 2);
         const arr = currentTab === 'induk' ? Number(r[2]) + Number(r[6]) : Number(r[2]);
         const dep = currentTab === 'induk' ? Number(r[4]) + Number(r[8]) : Number(r[4]);
-        return { label: r[0], day, arr, dep };
+        const totalPnp = arr + dep;
+        return { label: r[0], day, arr, dep, totalPnp };
       });
+
+      const count = points.length || 1;
+      const arrVals = points.map(p => p.arr);
+      const depVals = points.map(p => p.dep);
+
+      const avgArr = Math.round(arrVals.reduce((a, b) => a + b, 0) / count);
+      const avgDep = Math.round(depVals.reduce((a, b) => a + b, 0) / count);
+
+      const maxArr = arrVals.length ? Math.max(...arrVals) : 0;
+      const maxDep = depVals.length ? Math.max(...depVals) : 0;
+
+      const minArr = arrVals.length ? Math.min(...arrVals) : 0;
+      const minDep = depVals.length ? Math.min(...depVals) : 0;
+
+      statsStrip.innerHTML = `
+        <div class="px-3.5 py-2.5 rounded-xl bg-blue-50/80 border border-blue-200/80 flex items-center justify-between">
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-blue-900">Rata-rata Harian</p>
+            <p class="text-xs font-bold text-slate-800 mt-0.5">Dtg: <span class="text-blue-950">${avgArr.toLocaleString('id-ID')}</span> • Brk: <span class="text-amber-700">${avgDep.toLocaleString('id-ID')}</span></p>
+          </div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white text-blue-900 border border-blue-200">Pnp/Hari</span>
+        </div>
+
+        <div class="px-3.5 py-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80 flex items-center justify-between">
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900">Jumlah Tertinggi</p>
+            <p class="text-xs font-bold text-slate-800 mt-0.5">Dtg: <span class="text-emerald-800">${maxArr.toLocaleString('id-ID')}</span> • Brk: <span class="text-amber-700">${maxDep.toLocaleString('id-ID')}</span></p>
+          </div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white text-emerald-800 border border-emerald-200">Maks</span>
+        </div>
+
+        <div class="px-3.5 py-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 flex items-center justify-between">
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-900">Jumlah Terendah</p>
+            <p class="text-xs font-bold text-slate-800 mt-0.5">Dtg: <span class="text-slate-900">${minArr.toLocaleString('id-ID')}</span> • Brk: <span class="text-amber-700">${minDep.toLocaleString('id-ID')}</span></p>
+          </div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white text-amber-900 border border-amber-200">Min</span>
+        </div>
+      `;
 
       const maxVal = Math.max(...points.map(p => Math.max(p.arr, p.dep)), 10);
 
@@ -976,18 +1040,12 @@
     }
 
     // ==================== TABLE RENDERING ====================
-    function renderTable() {
-      const q = document.getElementById('searchInput').value.toLowerCase();
-      const rows = dbData[currentTab];
+    function buildTableColumnsHTML(rows, query, includeActions) {
+      const q = (query || '').toLowerCase();
       const isDemo = currentUser?.role === 'demo';
-      const head = document.getElementById('tableHead');
-      const body = document.getElementById('tableBody');
-      const foot = document.getElementById('tableFoot');
-
-      document.getElementById('tableRecordCount').textContent = `Menampilkan ${rows.length} baris data produksi`;
 
       if (currentTab === 'induk') {
-        head.innerHTML = `
+        const thead = `
           <tr>
             <th class="px-3 py-3 text-center">No</th>
             <th class="px-3 py-3">Tanggal</th>
@@ -999,12 +1057,12 @@
             <th class="px-3 py-3 text-right">AKDP Dtg Pnp</th>
             <th class="px-3 py-3 text-right">AKDP Brk Bus</th>
             <th class="px-3 py-3 text-right">AKDP Brk Pnp</th>
-            <th class="px-3 py-3 text-center" data-html2canvas-ignore="true">Aksi</th>
+            ${includeActions ? '<th class="px-3 py-3 text-center">Aksi</th>' : ''}
           </tr>
         `;
 
         let sums = [0,0,0,0,0,0,0,0];
-        body.innerHTML = rows.map((r, idx) => {
+        const tbody = rows.map((r, idx) => {
           for (let i = 0; i < 8; i++) sums[i] += Number(r[i + 1] || 0);
           if (q && !String(r[0]).toLowerCase().includes(q)) return '';
           return `
@@ -1019,66 +1077,77 @@
               <td class="px-3 py-2.5 text-right font-semibold text-blue-900">${r[6]}</td>
               <td class="px-3 py-2.5 text-right">${r[7]}</td>
               <td class="px-3 py-2.5 text-right font-semibold text-orange-700">${r[8]}</td>
-              <td class="px-3 py-2.5 text-center whitespace-nowrap" data-html2canvas-ignore="true">
-                ${actionButtonsHtml(idx, isDemo)}
-              </td>
+              ${includeActions ? `<td class="px-3 py-2.5 text-center whitespace-nowrap">${actionButtonsHtml(idx, isDemo)}</td>` : ''}
             </tr>
           `;
         }).join('');
 
-        foot.innerHTML = `
+        const tfoot = `
           <tr>
             <td colspan="2" class="px-3 py-3 text-right">JUMLAH</td>
             ${sums.map(s => `<td class="px-3 py-3 text-right">${s.toLocaleString('id-ID')}</td>`).join('')}
-            <td data-html2canvas-ignore="true"></td>
-          </tr>
-        `;
-      } else {
-        head.innerHTML = `
-          <tr>
-            <th class="px-4 py-3 text-center w-12">No</th>
-            <th class="px-4 py-3">Tanggal</th>
-            <th class="px-4 py-3 text-right">Kedatangan (Bus)</th>
-            <th class="px-4 py-3 text-right">Kedatangan (Pnp)</th>
-            <th class="px-4 py-3 text-right">Keberangkatan (Bus)</th>
-            <th class="px-4 py-3 text-right">Keberangkatan (Pnp)</th>
-            <th class="px-4 py-3">Keterangan</th>
-            <th class="px-4 py-3 text-center" data-html2canvas-ignore="true">Aksi</th>
+            ${includeActions ? '<td></td>' : ''}
           </tr>
         `;
 
-        let s1 = 0, s2 = 0, s3 = 0, s4 = 0;
-        body.innerHTML = rows.map((r, idx) => {
-          s1 += Number(r[1] || 0); s2 += Number(r[2] || 0);
-          s3 += Number(r[3] || 0); s4 += Number(r[4] || 0);
-          if (q && !`${r[0]} ${r[5] || ''}`.toLowerCase().includes(q)) return '';
-          return `
-            <tr class="hover:bg-slate-50">
-              <td class="px-4 py-2.5 text-center font-semibold text-slate-500">${idx + 1}</td>
-              <td class="px-4 py-2.5 font-bold text-slate-900 whitespace-nowrap">${r[0]}</td>
-              <td class="px-4 py-2.5 text-right">${r[1]}</td>
-              <td class="px-4 py-2.5 text-right font-bold text-blue-900">${r[2]}</td>
-              <td class="px-4 py-2.5 text-right">${r[3]}</td>
-              <td class="px-4 py-2.5 text-right font-bold text-amber-700">${r[4]}</td>
-              <td class="px-4 py-2.5 text-slate-500">${r[5] || '-'}</td>
-              <td class="px-4 py-2.5 text-center whitespace-nowrap" data-html2canvas-ignore="true">
-                ${actionButtonsHtml(idx, isDemo)}
-              </td>
-            </tr>
-          `;
-        }).join('');
-
-        foot.innerHTML = `
-          <tr>
-            <td colspan="2" class="px-4 py-3 text-right">TOTAL</td>
-            <td class="px-4 py-3 text-right">${s1.toLocaleString('id-ID')}</td>
-            <td class="px-4 py-3 text-right">${s2.toLocaleString('id-ID')}</td>
-            <td class="px-4 py-3 text-right">${s3.toLocaleString('id-ID')}</td>
-            <td class="px-4 py-3 text-right">${s4.toLocaleString('id-ID')}</td>
-            <td colspan="2"></td>
-          </tr>
-        `;
+        return { thead, tbody, tfoot };
       }
+
+      const thead = `
+        <tr>
+          <th class="px-4 py-3 text-center w-12">No</th>
+          <th class="px-4 py-3">Tanggal</th>
+          <th class="px-4 py-3 text-right">Kedatangan (Bus)</th>
+          <th class="px-4 py-3 text-right">Kedatangan (Pnp)</th>
+          <th class="px-4 py-3 text-right">Keberangkatan (Bus)</th>
+          <th class="px-4 py-3 text-right">Keberangkatan (Pnp)</th>
+          <th class="px-4 py-3">Keterangan</th>
+          ${includeActions ? '<th class="px-4 py-3 text-center">Aksi</th>' : ''}
+        </tr>
+      `;
+
+      let s1 = 0, s2 = 0, s3 = 0, s4 = 0;
+      const tbody = rows.map((r, idx) => {
+        s1 += Number(r[1] || 0); s2 += Number(r[2] || 0);
+        s3 += Number(r[3] || 0); s4 += Number(r[4] || 0);
+        if (q && !`${r[0]} ${r[5] || ''}`.toLowerCase().includes(q)) return '';
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-2.5 text-center font-semibold text-slate-500">${idx + 1}</td>
+            <td class="px-4 py-2.5 font-bold text-slate-900 whitespace-nowrap">${r[0]}</td>
+            <td class="px-4 py-2.5 text-right">${r[1]}</td>
+            <td class="px-4 py-2.5 text-right font-bold text-blue-900">${r[2]}</td>
+            <td class="px-4 py-2.5 text-right">${r[3]}</td>
+            <td class="px-4 py-2.5 text-right font-bold text-amber-700">${r[4]}</td>
+            <td class="px-4 py-2.5 text-slate-500">${r[5] || '-'}</td>
+            ${includeActions ? `<td class="px-4 py-2.5 text-center whitespace-nowrap">${actionButtonsHtml(idx, isDemo)}</td>` : ''}
+          </tr>
+        `;
+      }).join('');
+
+      const tfoot = `
+        <tr>
+          <td colspan="2" class="px-4 py-3 text-right">TOTAL</td>
+          <td class="px-4 py-3 text-right">${s1.toLocaleString('id-ID')}</td>
+          <td class="px-4 py-3 text-right">${s2.toLocaleString('id-ID')}</td>
+          <td class="px-4 py-3 text-right">${s3.toLocaleString('id-ID')}</td>
+          <td class="px-4 py-3 text-right">${s4.toLocaleString('id-ID')}</td>
+          <td colspan="${includeActions ? '2' : '1'}"></td>
+        </tr>
+      `;
+
+      return { thead, tbody, tfoot };
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchInput').value;
+      const rows = dbData[currentTab];
+      document.getElementById('tableRecordCount').textContent = `Menampilkan ${rows.length} baris data produksi`;
+
+      const built = buildTableColumnsHTML(rows, q, true);
+      document.getElementById('tableHead').innerHTML = built.thead;
+      document.getElementById('tableBody').innerHTML = built.tbody;
+      document.getElementById('tableFoot').innerHTML = built.tfoot;
     }
 
     function actionButtonsHtml(idx, isDemo) {
@@ -1141,6 +1210,12 @@
     }
 
     // ==================== CRUD MODAL ACTIONS ====================
+    function getAddModalTitleByTab(tabKey) {
+      if (tabKey === 'lampung') return 'Tambah Data DAMRI Lampung (Terminal Kayuringin)';
+      if (tabKey === 'induk') return 'Tambah Data Terminal Induk Kota Bekasi (AKAP & AKDP)';
+      return 'Tambah Data DAMRI Basoetta (Terminal Kayuringin)';
+    }
+
     function openDataModal(editIdx = -1) {
       if (currentUser?.role === 'demo') {
         showToast('Mode Demo: Tidak diizinkan menambah atau mengubah data.', 'warning');
@@ -1174,7 +1249,7 @@
           document.getElementById('fieldKet').value = row[5] || '';
         }
       } else {
-        document.getElementById('modalTitle').textContent = 'Tambah Data Produksi Harian';
+        document.getElementById('modalTitle').textContent = getAddModalTitleByTab(currentTab);
         document.getElementById('fieldTanggal').value = '2026-11-01';
         ['fieldArrBus','fieldArrPnp','fieldDepBus','fieldDepPnp',
          'indukAkapArrBus','indukAkapArrPnp','indukAkapDepBus','indukAkapDepPnp',
@@ -1263,7 +1338,7 @@
       });
     }
 
-    // ==================== EXPORT PDF WITH MONTH, YEAR, AND A4/F4 ====================
+    // ==================== EXPORT FULL PDF (MOBILE & DESKTOP + A4/F4) ====================
     function getDaysInMonth(monthIdx, year) {
       return new Date(year, monthIdx + 1, 0).getDate();
     }
@@ -1305,7 +1380,7 @@
 
     function openPdfOptionsModal() {
       if (currentUser?.role === 'demo') {
-        showToast('Mode Demo: Fitur Download PDF dikunci.', 'warning');
+        showToast('Mode Demo: Fitur Cetak PDF dikunci.', 'warning');
         return;
       }
       document.getElementById('pdfMonthSelect').onchange = updatePdfTitlePreview;
@@ -1328,22 +1403,23 @@
       const info = buildOfficialPdfLines(currentTab, mIdx, year);
 
       closePdfOptionsModal();
-      showToast(`Mencetak PDF (${paperSize.toUpperCase()} Landscape)...`, 'info');
+      showToast('Sedang mengunduh PDF...', 'info');
 
-      const area = document.getElementById('printableReportArea');
-      const headerBox = document.getElementById('pdfOfficialHeader');
-      document.getElementById('pdfLine1').textContent = info.line1;
-      document.getElementById('pdfLine2').textContent = info.line2;
-      document.getElementById('pdfLine3').textContent = info.line3;
+      const stage = document.getElementById('pdfRenderStage');
+      document.getElementById('pdfStageLine1').textContent = info.line1;
+      document.getElementById('pdfStageLine2').textContent = info.line2;
+      document.getElementById('pdfStageLine3').textContent = info.line3;
 
-      headerBox.classList.remove('hidden');
-      area.classList.add('pdf-export-mode');
+      const built = buildTableColumnsHTML(dbData[currentTab], '', false);
+      document.getElementById('pdfStageHead').innerHTML = built.thead;
+      document.getElementById('pdfStageBody').innerHTML = built.tbody;
+      document.getElementById('pdfStageFoot').innerHTML = built.tfoot;
 
-      // F4 / Folio size in mm: 215mm x 330mm (Landscape: [330, 215])
+      // F4 / Folio Landscape: 330mm x 215mm | A4 Landscape: 297mm x 210mm
       const jsPdfFormat = paperSize === 'f4' ? [330, 215] : 'a4';
 
       try {
-        await html2pdf().set({
+        const worker = html2pdf().set({
           margin: [6, 6, 6, 6],
           filename: info.fileName,
           image: { type: 'jpeg', quality: 0.98 },
@@ -1352,19 +1428,37 @@
             useCORS: true,
             scrollX: 0,
             scrollY: 0,
-            windowWidth: 1160
+            windowWidth: 1280
           },
           jsPDF: {
             unit: 'mm',
             format: jsPdfFormat,
             orientation: 'landscape'
           },
-          pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
-        }).from(area).save();
-        showToast('PDF berhasil diunduh tanpa terpotong!', 'success');
-      } finally {
-        area.classList.remove('pdf-export-mode');
-        headerBox.classList.add('hidden');
+          pagebreak: { mode: ['css', 'legacy'] }
+        }).from(stage);
+
+        // Mobile / WebView compatible download trigger
+        const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+        if (isMobile) {
+          const pdfBlob = await worker.output('blob');
+          const blobUrl = URL.createObjectURL(pdfBlob);
+          const link = document.createElement('a');
+          link.href = blobUrl;
+          link.download = info.fileName;
+          document.body.appendChild(link);
+          link.click();
+          setTimeout(() => {
+            URL.revokeObjectURL(blobUrl);
+            link.remove();
+          }, 2500);
+        } else {
+          await worker.save();
+        }
+
+        showToast(`PDF (${paperSize.toUpperCase()}) selesai diunduh!`, 'success');
+      } catch (err) {
+        showToast('Gagal mengunduh PDF. Silakan coba lagi.', 'error');
       }
     }
   </script>
