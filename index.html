@@ -15,41 +15,45 @@
     * { font-family: 'Plus Jakarta Sans', sans-serif; box-sizing: border-box; }
     body { background-color: #eef2f6; color: #0f172a; margin: 0; overflow-x: hidden; }
 
-    /* Elegant Dynamic Login Background */
+    /* Rich Colored Background Image + Gradient Overlay for Login */
     .login-bg {
-      background:
-        radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.45) 0%, transparent 42%),
-        radial-gradient(circle at 88% 82%, rgba(245, 158, 11, 0.28) 0%, transparent 45%),
-        linear-gradient(135deg, #06132c 0%, #0b2354 52%, #050d1f 100%);
       position: relative;
+      min-height: 100vh;
       overflow: hidden;
+      background-color: #071633;
     }
-    .login-grid {
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 36px 36px;
+    .login-bg-photo {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      filter: saturate(1.25) contrast(1.06);
+      transform: scale(1.04);
+      z-index: 0;
+      pointer-events: none;
     }
-    .aurora-orb-1 {
-      position: absolute; width: 460px; height: 460px; border-radius: 9999px;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.35) 0%, transparent 70%);
-      top: -140px; left: -120px; filter: blur(48px); animation: floatOrb 10s ease-in-out infinite alternate;
-    }
-    .aurora-orb-2 {
-      position: absolute; width: 420px; height: 420px; border-radius: 9999px;
-      background: radial-gradient(circle, rgba(251, 191, 36, 0.24) 0%, transparent 70%);
-      bottom: -130px; right: -100px; filter: blur(50px); animation: floatOrb 12s ease-in-out infinite alternate-reverse;
-    }
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(28px, 22px) scale(1.07); }
+    .login-bg-overlay {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(14, 165, 233, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(249, 115, 22, 0.34) 0%, transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(245, 158, 11, 0.28) 0%, transparent 50%),
+        linear-gradient(155deg, rgba(6, 20, 48, 0.84) 0%, rgba(15, 38, 86, 0.78) 55%, rgba(5, 13, 31, 0.90) 100%);
+      z-index: 1;
+      pointer-events: none;
     }
 
     .login-card {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 25px 60px -12px rgba(2, 6, 23, 0.65), 0 0 0 1px rgba(251, 191, 36, 0.35);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(248, 250, 255, 0.95) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow:
+        0 28px 65px -12px rgba(2, 6, 23, 0.72),
+        0 0 0 1px rgba(251, 191, 36, 0.45),
+        0 0 35px rgba(37, 99, 235, 0.22);
     }
 
     /* Full-bleed Logo without white border */
@@ -72,7 +76,7 @@
       position: absolute;
       top: 0; left: -100%;
       width: 60%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.48), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.52), transparent);
       animation: shimmerMove 2.8s infinite;
     }
     @keyframes shimmerMove {
@@ -136,12 +140,15 @@
   <div id="toastContainer" class="fixed top-4 right-4 left-4 sm:left-auto z-[9999] flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ==================== LOGIN & REGISTER VIEW ==================== -->
-  <section id="authSection" class="login-bg login-grid min-h-screen flex items-center justify-center p-4">
-    <div class="aurora-orb-1"></div>
-    <div class="aurora-orb-2"></div>
+  <section id="authSection" class="login-bg min-h-screen flex items-center justify-center p-4">
+    <!-- Background Image + Gradient Overlay -->
+    <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1600&q=80"
+         alt="Latar Belakang Transportasi Terminal" class="login-bg-photo"
+         onerror="this.style.display='none';" />
+    <div class="login-bg-overlay"></div>
 
     <div class="login-card relative z-10 w-full max-w-md rounded-3xl overflow-hidden">
-      <div class="h-1.5 w-full bg-gradient-to-r from-blue-800 via-amber-400 to-blue-950"></div>
+      <div class="h-2 w-full bg-gradient-to-r from-sky-500 via-amber-400 to-orange-500"></div>
 
       <div class="p-6 sm:p-8">
         <!-- Full-Bleed Logo Header -->
@@ -157,16 +164,16 @@
               <polygon points="100,72 118,118 100,108 82,118" fill="#EAB308"/>
             </svg>
           </div>
-          <span class="px-3.5 py-1 rounded-full text-[10px] font-extrabold tracking-widest uppercase bg-gradient-to-r from-blue-950 to-blue-800 text-amber-300 shadow-sm">
+          <span class="px-3.5 py-1 rounded-full text-[10px] font-extrabold tracking-widest uppercase bg-gradient-to-r from-[#0A1E46] via-blue-800 to-sky-700 text-amber-300 shadow-sm">
             Dinas Perhubungan Kota Bekasi
           </span>
           <h1 class="text-2xl font-extrabold text-slate-900 mt-2.5 tracking-tight">SIPTerminal Bekasi</h1>
-          <p class="text-xs text-slate-500 mt-0.5 font-medium">Sistem Informasi Produksi Angkutan Terminal</p>
+          <p class="text-xs text-slate-600 mt-0.5 font-medium">Sistem Informasi Produksi Angkutan Terminal</p>
         </div>
 
         <!-- Sliding Pill Tabs -->
         <div class="relative grid grid-cols-2 bg-slate-100 p-1 rounded-2xl mb-6 border border-slate-200/90">
-          <div id="authTabIndicator" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-[#0A1E46] rounded-xl shadow transition-transform duration-300"></div>
+          <div id="authTabIndicator" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-gradient-to-r from-[#0A1E46] to-blue-800 rounded-xl shadow transition-transform duration-300"></div>
           <button type="button" onclick="switchAuthTab('login')" id="btnTabLogin"
                   class="relative z-10 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors">
             Masuk Petugas
@@ -182,26 +189,26 @@
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Username</label>
             <div class="relative">
-              <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400">
+              <span class="absolute inset-y-0 left-3.5 flex items-center text-blue-800/60">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                 </svg>
               </span>
               <input type="text" id="loginUsername" value="admin" required placeholder="Masukkan username"
-                     class="w-full pl-10 pr-4 py-2.5 text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800 focus:bg-white transition" />
+                     class="w-full pl-10 pr-4 py-2.5 text-sm font-medium bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800 transition" />
             </div>
           </div>
 
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
             <div class="relative">
-              <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400">
+              <span class="absolute inset-y-0 left-3.5 flex items-center text-blue-800/60">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                 </svg>
               </span>
               <input type="password" id="loginPassword" value="admin123" required placeholder="Masukkan password"
-                     class="w-full pl-10 pr-10 py-2.5 text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800 focus:bg-white transition" />
+                     class="w-full pl-10 pr-10 py-2.5 text-sm font-medium bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800 transition" />
               <button type="button" onclick="togglePasswordVisibility('loginPassword')"
                       class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-700">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -217,8 +224,8 @@
           </div>
 
           <button type="submit" id="btnLoginSubmit"
-                  class="w-full py-3 rounded-xl bg-gradient-to-r from-[#0A1E46] to-blue-900 hover:from-blue-900 hover:to-blue-950 text-white font-bold text-sm shadow-lg shadow-blue-950/25 flex items-center justify-center gap-2 transition active:scale-[0.99]">
-            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  class="w-full py-3 rounded-xl bg-gradient-to-r from-[#0A1E46] via-blue-900 to-sky-800 hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-blue-950/25 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
             </svg>
             <span>Masuk ke Dashboard</span>
@@ -230,20 +237,20 @@
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Nama Lengkap Petugas</label>
             <input type="text" id="regNama" required placeholder="Contoh: Budi Santoso"
-                   class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800" />
+                   class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800" />
           </div>
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Username Baru</label>
             <input type="text" id="regUsername" required placeholder="Tanpa spasi, huruf kecil"
-                   class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800" />
+                   class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800" />
           </div>
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Password Baru</label>
             <input type="password" id="regPassword" required placeholder="Minimal 6 karakter"
-                   class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800" />
+                   class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800" />
           </div>
           <button type="submit" id="btnRegisterSubmit"
-                  class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg transition">
+                  class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 text-white font-bold text-sm shadow-lg transition">
             Daftarkan Akun Petugas
           </button>
         </form>
@@ -252,7 +259,7 @@
         <div class="relative my-5">
           <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-200"></div></div>
           <div class="relative flex justify-center text-[10px] font-bold uppercase tracking-widest">
-            <span class="bg-white px-3 text-slate-400">Akses Monitoring Cepat</span>
+            <span class="bg-white/90 px-3 text-slate-400">Akses Monitoring Cepat</span>
           </div>
         </div>
 
@@ -390,16 +397,16 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 class="text-sm font-extrabold text-slate-900">Grafik Penumpang Harian (Kedatangan vs Keberangkatan)</h3>
-            <p class="text-[11px] text-slate-500">Sentuh atau klik batang grafik untuk melihat rincian harian</p>
+            <p class="text-[11px] text-slate-500">Sentuh atau klik batang grafik untuk melihat rincian harian sesuai input data</p>
           </div>
           <div class="flex items-center gap-4 text-xs font-bold">
-            <span class="flex items-center gap-1.5"><span id="legendArrDot" class="w-3 h-3 rounded-sm bg-[#0A1E46]"></span> Kedatangan Pnp</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-500"></span> Keberangkatan Pnp</span>
+            <span class="flex items-center gap-1.5"><span id="legendArrDot" class="w-3 h-3 rounded-sm bg-[#0A1E46]"></span> Kedatangan Penumpang</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-500"></span> Keberangkatan Penumpang</span>
           </div>
         </div>
 
-        <!-- Statistik Grafik: Rata-rata, Tertinggi, Terendah -->
-        <div id="chartStatsStrip" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        <!-- Statistik Grafik Lengkap: Rata-rata, Tertinggi, Terendah (Tanpa Singkatan) -->
+        <div id="chartStatsStrip" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
 
         <div class="overflow-x-auto pb-2">
           <div id="dailyChartContainer" class="min-w-[680px] h-48 flex items-end gap-1.5 pt-6 px-2 border-b border-slate-200"></div>
@@ -931,24 +938,24 @@
       renderTable();
     }
 
-    // ==================== KPI & CHART (WITH RATA-RATA, TERTINGGI, TERENDAH) ====================
+    // ==================== KPI & CHART (FULL LABELS, LIVE INPUT DATA) ====================
     function renderKPIs() {
       const rows = dbData[currentTab];
       let totArrBus = 0, totArrPnp = 0, totDepBus = 0, totDepPnp = 0;
 
       if (currentTab === 'induk') {
         rows.forEach(r => {
-          totArrBus += Number(r[1]) + Number(r[5]);
-          totArrPnp += Number(r[2]) + Number(r[6]);
-          totDepBus += Number(r[3]) + Number(r[7]);
-          totDepPnp += Number(r[4]) + Number(r[8]);
+          totArrBus += Number(r[1] || 0) + Number(r[5] || 0);
+          totArrPnp += Number(r[2] || 0) + Number(r[6] || 0);
+          totDepBus += Number(r[3] || 0) + Number(r[7] || 0);
+          totDepPnp += Number(r[4] || 0) + Number(r[8] || 0);
         });
       } else {
         rows.forEach(r => {
-          totArrBus += Number(r[1]);
-          totArrPnp += Number(r[2]);
-          totDepBus += Number(r[3]);
-          totDepPnp += Number(r[4]);
+          totArrBus += Number(r[1] || 0);
+          totArrPnp += Number(r[2] || 0);
+          totDepBus += Number(r[3] || 0);
+          totDepPnp += Number(r[4] || 0);
         });
       }
 
@@ -977,10 +984,9 @@
 
       const points = rows.map(r => {
         const day = String(r[0]).slice(0, 2);
-        const arr = currentTab === 'induk' ? Number(r[2]) + Number(r[6]) : Number(r[2]);
-        const dep = currentTab === 'induk' ? Number(r[4]) + Number(r[8]) : Number(r[4]);
-        const totalPnp = arr + dep;
-        return { label: r[0], day, arr, dep, totalPnp };
+        const arr = currentTab === 'induk' ? Number(r[2] || 0) + Number(r[6] || 0) : Number(r[2] || 0);
+        const dep = currentTab === 'induk' ? Number(r[4] || 0) + Number(r[8] || 0) : Number(r[4] || 0);
+        return { label: r[0], day, arr, dep };
       });
 
       const count = points.length || 1;
@@ -997,28 +1003,31 @@
       const minDep = depVals.length ? Math.min(...depVals) : 0;
 
       statsStrip.innerHTML = `
-        <div class="px-3.5 py-2.5 rounded-xl bg-blue-50/80 border border-blue-200/80 flex items-center justify-between">
-          <div>
+        <div class="p-3.5 rounded-xl bg-blue-50/80 border border-blue-200/80 space-y-1">
+          <div class="flex items-center justify-between">
             <p class="text-[10px] font-extrabold uppercase tracking-wider text-blue-900">Rata-rata Harian</p>
-            <p class="text-xs font-bold text-slate-800 mt-0.5">Dtg: <span class="text-blue-950">${avgArr.toLocaleString('id-ID')}</span> • Brk: <span class="text-amber-700">${avgDep.toLocaleString('id-ID')}</span></p>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white text-blue-900 border border-blue-200">Penumpang / Hari</span>
           </div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white text-blue-900 border border-blue-200">Pnp/Hari</span>
+          <p class="text-xs font-bold text-slate-800">Kedatangan : <span class="text-blue-950 font-extrabold">${avgArr.toLocaleString('id-ID')}</span></p>
+          <p class="text-xs font-bold text-slate-800">Keberangkatan : <span class="text-amber-700 font-extrabold">${avgDep.toLocaleString('id-ID')}</span></p>
         </div>
 
-        <div class="px-3.5 py-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80 flex items-center justify-between">
-          <div>
+        <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80 space-y-1">
+          <div class="flex items-center justify-between">
             <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900">Jumlah Tertinggi</p>
-            <p class="text-xs font-bold text-slate-800 mt-0.5">Dtg: <span class="text-emerald-800">${maxArr.toLocaleString('id-ID')}</span> • Brk: <span class="text-amber-700">${maxDep.toLocaleString('id-ID')}</span></p>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white text-emerald-800 border border-emerald-200">Tertinggi</span>
           </div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white text-emerald-800 border border-emerald-200">Maks</span>
+          <p class="text-xs font-bold text-slate-800">Kedatangan : <span class="text-emerald-800 font-extrabold">${maxArr.toLocaleString('id-ID')}</span></p>
+          <p class="text-xs font-bold text-slate-800">Keberangkatan : <span class="text-amber-700 font-extrabold">${maxDep.toLocaleString('id-ID')}</span></p>
         </div>
 
-        <div class="px-3.5 py-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 flex items-center justify-between">
-          <div>
+        <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/80 space-y-1">
+          <div class="flex items-center justify-between">
             <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-900">Jumlah Terendah</p>
-            <p class="text-xs font-bold text-slate-800 mt-0.5">Dtg: <span class="text-slate-900">${minArr.toLocaleString('id-ID')}</span> • Brk: <span class="text-amber-700">${minDep.toLocaleString('id-ID')}</span></p>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white text-amber-900 border border-amber-200">Terendah</span>
           </div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white text-amber-900 border border-amber-200">Min</span>
+          <p class="text-xs font-bold text-slate-800">Kedatangan : <span class="text-slate-900 font-extrabold">${minArr.toLocaleString('id-ID')}</span></p>
+          <p class="text-xs font-bold text-slate-800">Keberangkatan : <span class="text-amber-700 font-extrabold">${minDep.toLocaleString('id-ID')}</span></p>
         </div>
       `;
 
@@ -1028,7 +1037,9 @@
         const hArr = Math.max(Math.round((p.arr / maxVal) * 140), 4);
         const hDep = Math.max(Math.round((p.dep / maxVal) * 140), 4);
         return `
-          <div class="flex-1 flex flex-col items-center group relative" title="${p.label} | Datang: ${p.arr} Pnp, Berangkat: ${p.dep} Pnp">
+          <div class="flex-1 flex flex-col items-center group relative cursor-pointer"
+               onclick="showToast('${p.label} — Kedatangan: ${p.arr} Penumpang, Keberangkatan: ${p.dep} Penumpang', 'info')"
+               title="${p.label} | Kedatangan: ${p.arr} Penumpang, Keberangkatan: ${p.dep} Penumpang">
             <div class="w-full flex items-end justify-center gap-0.5 h-36">
               <div style="height:${hArr}px; background-color:${activeBarColor}" class="w-2.5 rounded-t transition-all group-hover:opacity-80"></div>
               <div style="height:${hDep}px" class="w-2.5 bg-amber-500 rounded-t transition-all group-hover:opacity-80"></div>
@@ -1399,7 +1410,7 @@
 
       const mIdx = parseInt(document.getElementById('pdfMonthSelect').value, 10);
       const year = parseInt(document.getElementById('pdfYearInput').value, 10) || 2026;
-      const paperSize = document.getElementById('pdfPaperSize').value; // 'a4' or 'f4'
+      const paperSize = document.getElementById('pdfPaperSize').value;
       const info = buildOfficialPdfLines(currentTab, mIdx, year);
 
       closePdfOptionsModal();
@@ -1415,7 +1426,6 @@
       document.getElementById('pdfStageBody').innerHTML = built.tbody;
       document.getElementById('pdfStageFoot').innerHTML = built.tfoot;
 
-      // F4 / Folio Landscape: 330mm x 215mm | A4 Landscape: 297mm x 210mm
       const jsPdfFormat = paperSize === 'f4' ? [330, 215] : 'a4';
 
       try {
@@ -1438,7 +1448,6 @@
           pagebreak: { mode: ['css', 'legacy'] }
         }).from(stage);
 
-        // Mobile / WebView compatible download trigger
         const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
         if (isMobile) {
           const pdfBlob = await worker.output('blob');
