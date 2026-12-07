@@ -25,6 +25,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
     #splashScreen.splash-hide {
@@ -174,7 +175,7 @@
 <body class="antialiased">
 
   <!-- ==================== SPLASH SCREEN ==================== -->
-  <div id="splashScreen">
+  <div id="splashScreen" onclick="dismissSplash()" title="Ketuk untuk melanjutkan">
     <img src="splash.jpg" alt="Splash SIPTerminal Bekasi" class="splash-img-bg"
          onerror="this.style.display='none';" />
     <div class="splash-scrim"></div>
@@ -306,7 +307,7 @@
           </div>
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-wider text-sky-200 mb-1">Password Baru</label>
-            <input type="password" id="regPassword" required placeholder="Minimal 6 karakter"
+            <input type="password" id="regPassword" required minlength="6" placeholder="Minimal 6 karakter"
                    class="login-input w-full px-3.5 py-2.5 text-sm rounded-xl" />
           </div>
           <button type="submit" id="btnRegisterSubmit"
@@ -493,7 +494,8 @@
   </section>
 
   <!-- ==================== MODAL PENGATURAN CETAK PDF ==================== -->
-  <div id="pdfOptionsModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="pdfOptionsModal" onclick="if(event.target===this) closePdfOptionsModal()"
+       class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden border border-slate-200">
       <div class="bg-[#0A1E46] px-6 py-4 flex items-center justify-between text-white">
         <div class="flex items-center gap-2.5">
@@ -558,7 +560,8 @@
   </div>
 
   <!-- ==================== MODAL TAMBAH / EDIT DATA ==================== -->
-  <div id="dataModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="dataModal" onclick="if(event.target===this) closeDataModal()"
+       class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden border border-slate-200">
       <div class="bg-[#0A1E46] px-6 py-4 flex items-center justify-between text-white">
         <div class="flex items-center gap-2.5">
@@ -682,13 +685,31 @@
 
     let currentUser = null;
     let currentTab = 'soetta';
+    let splashTimer = null;
 
-    // ==================== SPLASH AUTO-HIDE ====================
+    // ==================== SPLASH AUTO-HIDE & PRELOAD ====================
+    function dismissSplash() {
+      if (splashTimer) {
+        clearTimeout(splashTimer);
+        splashTimer = null;
+      }
+      const splash = document.getElementById('splashScreen');
+      if (splash) splash.classList.add('splash-hide');
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
-      setTimeout(() => {
-        const splash = document.getElementById('splashScreen');
-        if (splash) splash.classList.add('splash-hide');
-      }, 1350);
+      ['splash.jpg', 'ic_launcher-playstore.png'].forEach(src => {
+        const img = new Image();
+        img.src = src;
+      });
+      splashTimer = setTimeout(dismissSplash, 1300);
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeDataModal();
+        closePdfOptionsModal();
+      }
     });
 
     // ==================== DATASET NOVEMBER 2026 ====================
@@ -907,6 +928,18 @@
       document.getElementById('authSection').classList.remove('hidden');
     }
 
+    function normalizeServerRows(rows, tabKey) {
+      if (!Array.isArray(rows)) return null;
+      return rows.map(r => {
+        if (!Array.isArray(r) || !r.length) return null;
+        const copy = [...r];
+        if (copy[0] && /^\d{4}-\d{2}-\d{2}/.test(String(copy[0]))) {
+          copy[0] = formatISOToTabDate(String(copy[0]).slice(0, 10), tabKey);
+        }
+        return copy;
+      }).filter(Boolean);
+    }
+
     async function syncFromServer() {
       const icon = document.getElementById('syncIcon');
       icon.classList.add('animate-spin');
@@ -914,9 +947,12 @@
       icon.classList.remove('animate-spin');
 
       if (res && res.status === 'success' && res.data) {
-        if (Array.isArray(res.data.soetta) && res.data.soetta.length) dbData.soetta = res.data.soetta;
-        if (Array.isArray(res.data.lampung) && res.data.lampung.length) dbData.lampung = res.data.lampung;
-        if (Array.isArray(res.data.induk) && res.data.induk.length) dbData.induk = res.data.induk;
+        const soetta = normalizeServerRows(res.data.soetta, 'soetta');
+        const lampung = normalizeServerRows(res.data.lampung, 'lampung');
+        const induk = normalizeServerRows(res.data.induk, 'induk');
+        if (soetta && soetta.length) dbData.soetta = soetta;
+        if (lampung && lampung.length) dbData.lampung = lampung;
+        if (induk && induk.length) dbData.induk = induk;
         renderDashboardContent();
       }
     }
@@ -1243,7 +1279,7 @@
 
     function formatISOToTabDate(isoStr, tabKey) {
       const [yyyy, mm, dd] = isoStr.split('-');
-      const mIdx = parseInt(mm, 10) - 1;
+      const mIdx = Math.max(0, Math.min(11, parseInt(mm, 10) - 1));
       if (tabKey === 'induk') {
         return `${dd}-${BULAN_SHORT[mIdx]}-${yyyy.slice(-2)}`;
       }
@@ -1258,6 +1294,10 @@
         dateInput.focus();
         dateInput.click();
       }
+    }
+
+    function nonNegNum(id) {
+      return Math.max(0, Number(document.getElementById(id).value || 0));
     }
 
     // ==================== CRUD MODAL ACTIONS ====================
@@ -1322,29 +1362,29 @@
       if (currentUser?.role === 'demo') return;
 
       const editIdx = parseInt(document.getElementById('editRowIndex').value, 10);
-      const isoDate = document.getElementById('fieldTanggal').value;
+      const isoDate = document.getElementById('fieldTanggal').value || '2026-11-01';
       const formattedDate = formatISOToTabDate(isoDate, currentTab);
 
       let rowData = [];
       if (currentTab === 'induk') {
         rowData = [
           formattedDate,
-          Number(document.getElementById('indukAkapArrBus').value || 0),
-          Number(document.getElementById('indukAkapArrPnp').value || 0),
-          Number(document.getElementById('indukAkapDepBus').value || 0),
-          Number(document.getElementById('indukAkapDepPnp').value || 0),
-          Number(document.getElementById('indukAkdpArrBus').value || 0),
-          Number(document.getElementById('indukAkdpArrPnp').value || 0),
-          Number(document.getElementById('indukAkdpDepBus').value || 0),
-          Number(document.getElementById('indukAkdpDepPnp').value || 0)
+          nonNegNum('indukAkapArrBus'),
+          nonNegNum('indukAkapArrPnp'),
+          nonNegNum('indukAkapDepBus'),
+          nonNegNum('indukAkapDepPnp'),
+          nonNegNum('indukAkdpArrBus'),
+          nonNegNum('indukAkdpArrPnp'),
+          nonNegNum('indukAkdpDepBus'),
+          nonNegNum('indukAkdpDepPnp')
         ];
       } else {
         rowData = [
           formattedDate,
-          Number(document.getElementById('fieldArrBus').value || 0),
-          Number(document.getElementById('fieldArrPnp').value || 0),
-          Number(document.getElementById('fieldDepBus').value || 0),
-          Number(document.getElementById('fieldDepPnp').value || 0),
+          nonNegNum('fieldArrBus'),
+          nonNegNum('fieldArrPnp'),
+          nonNegNum('fieldDepBus'),
+          nonNegNum('fieldDepPnp'),
           document.getElementById('fieldKet').value.trim()
         ];
       }
@@ -1357,16 +1397,21 @@
 
       closeDataModal();
       renderDashboardContent();
-      showToast('Data berhasil disimpan!', 'success');
 
       const sheetMap = { soetta: 'DAMRI_SOETTA', lampung: 'DAMRI_LAMPUNG', induk: 'TERMINAL_INDUK' };
-      await callAppsScript({
+      const res = await callAppsScript({
         action: 'saveRow',
         role: currentUser.role,
         sheet: sheetMap[currentTab],
         rowIndex: editIdx,
         rowData
       });
+
+      if (res && res.status === 'success') {
+        showToast('Data tersimpan di dashboard & Spreadsheet!', 'success');
+      } else {
+        showToast('Data tersimpan di sesi lokal (sinkronisasi server tertunda).', 'info');
+      }
     }
 
     async function deleteRowData(idx) {
@@ -1378,15 +1423,20 @@
 
       dbData[currentTab].splice(idx, 1);
       renderDashboardContent();
-      showToast('Baris data dihapus.', 'info');
 
       const sheetMap = { soetta: 'DAMRI_SOETTA', lampung: 'DAMRI_LAMPUNG', induk: 'TERMINAL_INDUK' };
-      await callAppsScript({
+      const res = await callAppsScript({
         action: 'deleteRow',
         role: currentUser.role,
         sheet: sheetMap[currentTab],
         rowIndex: idx
       });
+
+      if (res && res.status === 'success') {
+        showToast('Baris data dihapus dari dashboard & Spreadsheet.', 'info');
+      } else {
+        showToast('Baris data dihapus dari sesi lokal.', 'info');
+      }
     }
 
     // ==================== RELIABLE FULL-DATA PDF EXPORT (JSPDF + AUTOTABLE) ====================
@@ -1444,6 +1494,30 @@
       document.getElementById('pdfOptionsModal').classList.add('hidden');
     }
 
+    function triggerPdfDownload(doc, fileName) {
+      const isMobileOrWebView = /Android|iPhone|iPad|iPod|Mobile|wv/i.test(navigator.userAgent);
+      if (isMobileOrWebView) {
+        try {
+          const blob = doc.output('blob');
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          a.rel = 'noopener';
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => {
+            URL.revokeObjectURL(url);
+            a.remove();
+          }, 4000);
+          return;
+        } catch (_) {
+          // Fallback ke doc.save jika blob link tidak didukung
+        }
+      }
+      doc.save(fileName);
+    }
+
     function executeExportPDF(e) {
       e.preventDefault();
       if (currentUser?.role === 'demo') return;
@@ -1451,6 +1525,11 @@
       const rows = dbData[currentTab] || [];
       if (!rows.length) {
         showToast('Tidak ada data untuk dicetak ke PDF.', 'warning');
+        return;
+      }
+
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast('Pustaka PDF belum siap. Periksa koneksi internet Anda.', 'error');
         return;
       }
 
@@ -1605,23 +1684,7 @@
             margin: { left: 10, right: 10, bottom: 12 }
           });
 
-          const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-          if (isMobile) {
-            const blob = doc.output('blob');
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = info.fileName;
-            document.body.appendChild(a);
-            a.click();
-            setTimeout(() => {
-              URL.revokeObjectURL(url);
-              a.remove();
-            }, 3000);
-          } else {
-            doc.save(info.fileName);
-          }
-
+          triggerPdfDownload(doc, info.fileName);
           showToast(`PDF (${paperSize.toUpperCase()}) berhasil diunduh!`, 'success');
         } catch (err) {
           showToast('Terjadi kesalahan saat membuat PDF.', 'error');
